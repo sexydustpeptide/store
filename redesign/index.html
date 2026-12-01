@@ -3391,6 +3391,59 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
     font-size: 16px !important;
   }
 }
+
+/* Reseller Overview — super admin consolidated transaction report */
+#appView .ro-shell{padding:clamp(15px,2vw,26px)!important}
+#appView .ro-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#b45b7e}
+#appView .ro-toolbar{align-items:center;gap:14px}
+#appView .ro-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#appView .ro-stats .stat{min-width:0;min-height:116px;padding:16px!important}
+#appView .ro-stats .stat strong{font-size:clamp(21px,2vw,29px);overflow-wrap:anywhere}
+#appView .ro-stats .stat>span{display:block;margin-top:6px;color:#9a7787;font-size:10px}
+#appView .ro-due-stat{border-color:#e7a7bb!important;background:linear-gradient(145deg,#fff7fa,#ffe8ef)!important}
+#appView .ro-due-stat strong{color:#b42355!important}
+#appView .ro-controls{display:grid;grid-template-columns:minmax(200px,1.4fr) minmax(180px,.8fr) auto;gap:12px;align-items:end;margin:20px 0}
+#appView .ro-controls>div:not(.ro-count){display:flex;flex-direction:column;gap:6px}
+#appView .ro-controls label{font-size:10px;font-weight:800;letter-spacing:.6px;color:#906579;text-transform:uppercase}
+#appView .ro-controls input,#appView .ro-controls select{width:100%;min-height:43px;padding:10px 13px}
+#appView .ro-count{font-size:11px;color:#987c8b;text-align:right;padding-bottom:12px}
+#appView .ro-list{display:grid;gap:14px}
+#appView .ro-reseller-card{border:1px solid #efd2df;border-radius:18px;background:linear-gradient(145deg,#fff,#fff8fb);overflow:hidden;box-shadow:0 7px 20px rgba(113,59,85,.045)}
+#appView .ro-reseller-head{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(90px,.55fr)) auto;gap:12px;align-items:center;padding:16px}
+#appView .ro-reseller-identity{min-width:0}
+#appView .ro-reseller-identity small{display:block;font-size:9px;letter-spacing:1.2px;color:#b17a91;font-weight:800}
+#appView .ro-reseller-identity h3{margin:5px 0 0;font:700 21px Georgia,serif;overflow-wrap:anywhere}
+#appView .ro-mini-metric{min-width:0;padding-left:12px;border-left:1px solid #f0dce5}
+#appView .ro-mini-metric small{display:block;font-size:9px;color:#9b7e8d;text-transform:uppercase;letter-spacing:.4px}
+#appView .ro-mini-metric b{display:block;margin-top:4px;font-size:13px;color:#71364f;overflow-wrap:anywhere}
+#appView .ro-mini-metric.balance b{color:#b42355}
+#appView .ro-details{border-top:1px solid #f1dce5;padding:0 16px 16px}
+#appView .ro-details>summary{cursor:pointer;list-style:none;padding:12px 0;color:#96385e;font-size:11px;font-weight:800;letter-spacing:.5px}
+#appView .ro-details>summary::-webkit-details-marker{display:none}
+#appView .ro-details>summary:after{content:"＋";float:right;font-size:15px}
+#appView .ro-details[open]>summary:after{content:"−"}
+#appView .ro-table-wrap{overflow-x:auto;border:1px solid #f1dce5;border-radius:12px}
+#appView .ro-table{min-width:860px;font-size:11px}
+#appView .ro-table th{padding:10px 9px;text-align:left;white-space:nowrap}
+#appView .ro-table td{padding:10px 9px;vertical-align:top}
+#appView .ro-table .ro-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
+#appView .ro-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.3px;white-space:nowrap}
+#appView .ro-status.paid{background:#e7f7ef;color:#187348}
+#appView .ro-status.partial{background:#fff2d9;color:#96600c}
+#appView .ro-status.unpaid{background:#ffe8ed;color:#b42355}
+#appView .ro-transaction-more{min-width:170px}
+#appView .ro-transaction-more summary{cursor:pointer;color:#96385e;font-weight:750}
+#appView .ro-proof-line,#appView .ro-audit-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f4e4eb;font-size:10px}
+#appView .ro-proof-meta{min-width:0}
+#appView .ro-proof-meta b{display:block;color:#71364f}
+#appView .ro-proof-meta small{display:block;color:#987c8b;margin-top:3px;overflow-wrap:anywhere}
+#appView .ro-proof-preview{padding:8px 0}
+#appView .ro-proof-preview img{display:block;max-width:min(100%,420px);max-height:420px;object-fit:contain;border:1px solid #eed4df;border-radius:12px;background:#fff}
+#appView .ro-audit-block{margin-top:8px;padding:10px 12px;border-radius:11px;background:#fff8fb}
+#appView .ro-audit-block h4{margin:0 0 5px;font-size:10px;letter-spacing:.7px}
+#appView .ro-empty-account{padding:16px;color:#9a7c8c;font-size:11px}
+@media(max-width:900px){#appView .ro-reseller-head{grid-template-columns:minmax(0,1fr) repeat(2,minmax(80px,.6fr))}#appView .ro-reseller-identity{grid-column:1/-1}#appView .ro-mini-metric{padding-left:9px}}
+@media(max-width:600px){#appView .ro-toolbar{align-items:stretch;flex-direction:column}#appView .ro-toolbar>button{width:100%}#appView .ro-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#appView .ro-stats .stat{min-height:100px;padding:12px!important}#appView .ro-controls{grid-template-columns:1fr;gap:9px}#appView .ro-count{text-align:left;padding:0}#appView .ro-reseller-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px}#appView .ro-reseller-identity{grid-column:1/-1}#appView .ro-mini-metric{border-left:0;padding:8px 0 0;border-top:1px solid #f0dce5}#appView .ro-details{padding:0 12px 12px}}
 </style>
 </head>
 <body>
@@ -3408,7 +3461,7 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
  <header class="top"><button class="sd-mobile-menu" id="sdMenuBtn" type="button" aria-label="Open menu">☰</button><div class="portal-brand"><img class="sd-logo portal-logo" src="https://raw.githubusercontent.com/sexydustpeptide/store/main/sexy-dust-logo.png" alt="Sexy Dust logo"><span class="portal-role">RESELLER ACCOUNT</span></div><div class="topright"><span class="atelier-date" id="atelierDate"></span><span id="who" class="muted"></span><button class="portal-profile" id="portalProfile" type="button"><span class="portal-avatar" id="portalAvatar">R</span><span><b id="portalName">Reseller</b><small>Reseller</small></span></button><button id="changePassword" class="btn soft">Change password</button><button id="logout" class="btn outline">Log out</button></div></header>
  <nav class="tabs" id="sidebar">
   <div class="sidebar-brand"><div class="atelier-butterfly">♧</div><div class="atelier-brand-name">SEXY DUST</div><div class="atelier-brand-sub">INVENTORY SYSTEM</div></div><div class="sidebar-label">WORKSPACE</div>
-  <button class="tab active" data-page="overview">Dashboard</button><button class="tab" data-page="movements">Stock Out / Release</button><button class="tab" data-page="inventory">Inventory / Stocks</button><button class="tab" data-page="users" id="usersTab">Reseller Accounts</button><button class="tab" data-page="payments" id="paymentsTab">Payment Center</button><button class="tab" data-page="user-report" id="userReportTab">Per User Report</button><button class="tab" data-page="activity">Activity Log</button><button class="tab" data-page="pricelist" id="pricelistTab">Printable Pricelist</button><button class="tab hidden" data-page="costing" id="costingTab">Costing & Profit</button><button class="tab" data-page="reseller-dashboard" id="resellerDashboardTab">Reseller Dashboards</button>
+  <button class="tab active" data-page="overview">Dashboard</button><button class="tab" data-page="movements">Stock Out / Release</button><button class="tab" data-page="inventory">Inventory / Stocks</button><button class="tab" data-page="users" id="usersTab">Reseller Accounts</button><button class="tab" data-page="payments" id="paymentsTab">Payment Center</button><button class="tab" data-page="user-report" id="userReportTab">Per User Report</button><button class="tab" data-page="activity">Activity Log</button><button class="tab" data-page="pricelist" id="pricelistTab">Printable Pricelist</button><button class="tab hidden" data-page="costing" id="costingTab">Costing & Profit</button><button class="tab" data-page="reseller-dashboard" id="resellerDashboardTab">Reseller Dashboards</button><button class="tab hidden" data-page="reseller-overview" id="resellerOverviewTab">Reseller Overview</button>
  </nav>
  <main>
   <section id="page-overview">
@@ -3467,6 +3520,21 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
   <section id="page-movements" class="hidden">
    <div class="card"><h2 style="font:26px Georgia;color:var(--wine);margin-top:0">Stock management</h2><p class="muted">Piliin lang kung magdadagdag o maglalabas ng stock.</p><div class="movement-modes"><button type="button" class="mode-btn active in" id="modeIn">＋ STOCK IN<small>New delivery / dagdag stock</small></button><button type="button" class="mode-btn out" id="modeOut">− STOCK OUT<small>Release / bawas stock</small></button><button type="button" class="mode-btn adjust" id="modeAdjust">↔ STOCK CORRECTION<small>Ayusin sa actual count</small></button></div><form id="movementForm"><input id="mType" type="hidden" value="stock_in"><div class="movement-split"><div class="field"><label>Product *</label><select id="mProduct" required></select></div><div class="field"><label id="mQtyLabel">Quantity to add *</label><input id="mQty" type="number" min="1" step="1" required><span id="mQtyHelp" class="muted">Ilang piraso ang dumating?</span></div></div><div id="extraStockOutItems"></div><button type="button" id="addStockOutItem" class="btn soft" style="margin:0 0 12px">＋ Add another product</button><div id="movePreview" class="move-preview"><span class="muted">Select a product to preview the stock change.</span></div><div id="paymentBox" class="payment-box hidden"><h3 style="margin:0 0 8px">Payment for this release</h3><div class="field" style="margin:0 0 12px"><label>Set option</label><select id="mSet"><option value="0">Without Set — regular price</option><option value="200">With Set — add ₱200 per vial</option></select><small class="muted">With Set adds ₱200 for every vial released.</small></div><div class="movement-split"><div><small class="muted">Total amount to collect</small><div id="paymentTotal" style="font:24px Georgia;color:var(--wine)">₱0.00</div></div><div class="field" id="paymentStatusField" style="margin:0"><label>Payment status · Admin only</label><select id="paymentStatus"><option value="unpaid">UNPAID</option><option value="paid">PAID</option></select></div></div><div class="muted" id="paymentHint" style="margin-top:8px">Payment status will update automatically.</div></div><div class="field hidden" id="releaseToField"><label>Release to · Optional</label><select id="mReleaseTo"><option value="">General Customer — do not assign to a reseller</option></select><small class="muted">Choose a reseller to send this Stock Out to their Per-user Report and payment balance. Leave General Customer for unassigned releases.</small></div><div class="field"><label>Notes / Reason / Customer / Reference *</label><textarea id="mReason" rows="2" placeholder="Required: customer name, order number, release reason or reference…"></textarea><small class="muted">Required for every Stock Out so the reseller can see the release details.</small></div><button class="btn primary" id="saveMovement">Save Stock In</button><div id="movementMsg" class="muted"></div></form></div>
    <div class="card" style="margin-top:15px"><div class="toolbar"><h3 style="margin:0;flex:1">Stock history</h3><input id="movementSearch" placeholder="Search product, customer or staff…"></div><div class="history-tabs"><button class="history-filter active" data-mfilter="all">All</button><button class="history-filter" data-mfilter="stock_in">Stock In</button><button class="history-filter" data-mfilter="stock_out">Stock Out / Released</button><button class="history-filter" data-mfilter="adjustment">Corrections</button><button class="history-filter" data-mfilter="unpaid">Unpaid</button><button class="history-filter" data-mfilter="paid">Paid</button></div><div id="movementList"></div><div id="deletedMovementsPanel" class="hidden" style="margin-top:24px;padding-top:18px;border-top:1px dashed #e8cbd9"><div class="toolbar"><div style="flex:1"><h3 style="margin:0;color:var(--wine)">Recently Deleted</h3><small class="muted">Restore deleted stock movements and reverse the deletion safely.</small></div><button type="button" id="refreshDeletedMovements" class="btn soft">↻ Refresh</button></div><div id="deletedMovementList" class="deleted-movement-list"></div></div></div>
+  </section>
+  <section id="page-reseller-overview" class="hidden">
+   <div class="card ro-shell">
+    <div class="toolbar ro-toolbar"><div style="flex:1"><span class="ro-eyebrow">SEXY DUST · ADMIN REPORT</span><h2 style="margin:4px 0;color:var(--wine);font:italic 32px Georgia">Reseller Overview</h2><span class="muted">A complete view of stock releases, payment progress, transaction history and submitted receipts.</span></div><button id="refreshResellerOverview" class="btn soft">↻ Refresh data</button></div>
+    <div class="stats ro-stats">
+     <div class="card stat"><small>Total stocks released</small><strong id="roQty">0</strong><span>Units across all reseller accounts</span></div>
+     <div class="card stat"><small>Stock-out transactions</small><strong id="roTransactions">0</strong><span>Individual release records</span></div>
+     <div class="card stat"><small>Total amount</small><strong id="roTotal">₱0.00</strong><span>Value of all stock-outs</span></div>
+     <div class="card stat"><small>Total collected</small><strong id="roPaid">₱0.00</strong><span>Recorded payments</span></div>
+     <div class="card stat ro-due-stat"><small>Outstanding balance</small><strong id="roDue">₱0.00</strong><span>Still unpaid</span></div>
+     <div class="card stat"><small>Unpaid vials</small><strong id="roUnpaidQty">0</strong><span>Based on recorded paid quantity</span></div>
+    </div>
+    <div class="ro-controls"><div><label for="roSearch">Search reseller / product</label><input id="roSearch" type="search" placeholder="Type a reseller name or product…"></div><div><label for="roStatus">Payment status</label><select id="roStatus"><option value="all">All payment statuses</option><option value="unpaid">Unpaid balance</option><option value="partial">Partially paid</option><option value="paid">Fully paid</option></select></div><div class="ro-count" id="roCount">Loading reseller records…</div></div>
+    <div id="resellerOverviewList" class="ro-list"><div class="empty">Loading complete reseller overview…</div></div>
+   </div>
   </section>
   <section id="page-user-report" class="hidden">
    <div class="card">
@@ -3560,7 +3628,7 @@ function showApp(){
  if($('portalAvatar'))$('portalAvatar').textContent=accountName.trim().charAt(0).toUpperCase();
  document.querySelector('.portal-role').textContent=roleLabel.toUpperCase()+' ACCOUNT';
  const profileRole=document.querySelector('#portalProfile small');if(profileRole)profileRole.textContent=roleLabel;
- $('usersTab').classList.toggle('hidden',!isSuper);$('costingTab').classList.toggle('hidden',!isSuper);
+ $('usersTab').classList.toggle('hidden',!isSuper);$('costingTab').classList.toggle('hidden',!isSuper);if($('resellerOverviewTab'))$('resellerOverviewTab').classList.toggle('hidden',!isSuper);
  $('userReportTab').classList.toggle('hidden',!['admin','super_admin','staff'].includes(currentRole));
  if($('paymentsTab'))$('paymentsTab').classList.toggle('hidden',!['admin','super_admin','staff'].includes(currentRole));
  if($('resellerDashboardTab'))$('resellerDashboardTab').classList.toggle('hidden',!isSuper);
@@ -3585,7 +3653,7 @@ $('usernameForm').onsubmit=async e=>{
 };
 $('changePassword').onclick=async()=>{const next=prompt('Enter a new password (at least 10 characters):');if(!next)return;if(next.length<10){alert('Password must be at least 10 characters.');return}const {error}=await db.auth.updateUser({password:next});if(error)alert(error.message);else alert('Password updated. Use this password next time you log in.')};;
 $('logout').onclick=async()=>{await db.rpc('inv_log_access',{p_action:'logout'});await db.auth.signOut();currentUser=null;showLogin('You have been logged out.')};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$('page-'+b.dataset.page).classList.remove('hidden');if(b.dataset.page==='payments')loadPayments();if(b.dataset.page==='pricelist')renderPriceList();if(b.dataset.page==='costing'&&currentRole==='super_admin')loadCosting()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$('page-'+b.dataset.page).classList.remove('hidden');if(b.dataset.page==='payments')loadPayments();if(b.dataset.page==='pricelist')renderPriceList();if(b.dataset.page==='costing'&&currentRole==='super_admin')loadCosting();if(b.dataset.page==='reseller-overview'&&currentRole==='super_admin')renderResellerOverview()});
 async function loadResellerNameDirectory(){
  const [{data:names,error:nameError},{data:report,error:reportError}]=await Promise.all([
   db.rpc('inv_list_reseller_names'),
@@ -3597,7 +3665,7 @@ async function loadResellerNameDirectory(){
  else{sharedReportMovements=(report||[]).map(m=>{const full=movements.find(x=>String(x.id)===String(m.movement_id))||{};return {...m,...full,id:m.movement_id,assigned_user_id:m.reseller_user_id??full.assigned_user_id??null,inv_products:{name:m.product_name||full.inv_products?.name||'Product',unit:full.inv_products?.unit},reseller_name:m.reseller_name,quantity:-Math.abs(Number(m.quantity)||0)}})}
  renderResellerDashboardDirectory();renderUserReport()
 }
-async function loadAll(){await loadProducts();await loadMovements();await loadResellerNameDirectory();if(['admin','super_admin'].includes(currentRole)){await Promise.all([loadReleaseToUsers(),loadDeletedMovements()]);$('deletedMovementsPanel').classList.remove('hidden')}else{$('deletedMovementsPanel').classList.add('hidden')}if(currentRole==='super_admin')await Promise.all([loadActivities(),loadUsers(),loadCosting()]);await loadPayments();renderOverview();renderDashboard()}
+async function loadAll(){await loadProducts();await loadMovements();await loadResellerNameDirectory();if(['admin','super_admin'].includes(currentRole)){await Promise.all([loadReleaseToUsers(),loadDeletedMovements()]);$('deletedMovementsPanel').classList.remove('hidden')}else{$('deletedMovementsPanel').classList.add('hidden')}if(currentRole==='super_admin')await Promise.all([loadActivities(),loadUsers(),loadCosting()]);await loadPayments();renderOverview();renderDashboard();if(currentRole==='super_admin')renderResellerOverview()}
 async function loadCosting(){
  if(currentRole!=='super_admin')return;
  const [costResult,bacResult,itemResult]=await Promise.all([
@@ -3878,6 +3946,66 @@ $('mProduct').onchange=updateMovePreview;$('mQty').oninput=updateMovePreview;$('
 $('movementForm').onsubmit=async e=>{e.preventDefault();const type=$('mType').value,reason=$('mReason').value.trim(),status=type==='stock_out'&&['admin','super_admin'].includes(currentRole)?$('paymentStatus').value:'unpaid',setFee=type==='stock_out'?Number($('mSet').value||0):0;if(type==='stock_out'&&!reason){msg('movementMsg','Please add Notes / Reason before saving a stock out.',true);$('mReason').focus();return}let rows;if(type==='stock_out'){rows=movementLines();if(!rows.length||rows.some(x=>!x.productId||!Number.isInteger(x.qty)||x.qty<1)){msg('movementMsg','Choose a product and enter a whole-number quantity for every item.',true);return}const ids=rows.map(x=>x.productId);if(new Set(ids).size!==ids.length){msg('movementMsg','A product was added more than once. Please combine its quantity into one row.',true);return}for(const line of rows){const p=products.find(x=>x.id===line.productId);if(!p||Number(p.stock)<line.qty){msg('movementMsg','Not enough stock for '+(p?.name||'one selected product')+'. Please check the available stock.',true);return}}}else if(type==='stock_in'){rows=movementLines();if(!rows.length||rows.some(x=>!x.productId||!Number.isInteger(x.qty)||x.qty<1)){msg('movementMsg','Choose a product and enter a whole-number quantity for every item.',true);return}const ids=rows.map(x=>x.productId);if(new Set(ids).size!==ids.length){msg('movementMsg','A product was added more than once. Combine its quantity into one row.',true);return}rows=rows.map(x=>({...x,quantity:x.qty}))}else{const id=$('mProduct').value,qty=Math.abs(Number($('mQty').value));if(!id||!Number.isInteger(qty)||qty<1){msg('movementMsg','Choose a product and enter a whole-number quantity.',true);return}const p=products.find(x=>x.id===id);let quantity=qty-Number(p.stock);if(quantity===0){msg('movementMsg','Stock is already at that exact quantity.');return}if(Number(p.stock)+quantity<0){msg('movementMsg','Not enough stock. Current stock is '+p.stock+' '+p.unit+'.',true);return}rows=[{productId:id,qty,quantity}]}
 const payloads=rows.map(line=>{const p=products.find(x=>x.id===line.productId),quantity=type==='stock_out'?-line.qty:(line.quantity??line.qty),total=type==='stock_out'?(Number(p.selling_price||0)+setFee)*line.qty:0;const releaseUser=type==='stock_out'&&['admin','super_admin'].includes(currentRole)?$('mReleaseTo')?.value||'':'';const releaseEmail=releaseUser?($('mReleaseTo').selectedOptions[0]?.dataset.email||''):'';return {product_id:line.productId,movement_type:type,quantity,reason,payment_status:status,payment_total:total,set_fee:type==='stock_out'?setFee:0,amount_paid:type==='stock_out'&&status==='paid'?total:0,paid_quantity:type==='stock_out'&&status==='paid'?line.qty:0,assigned_user_id:releaseUser||null,assigned_user_email:releaseEmail||''}});const {error}=await db.from('inv_stock_movements').insert(payloads);if(error){msg('movementMsg',error.message,true);return}msg('movementMsg',type==='stock_out'?'Stock-out order saved successfully ('+payloads.length+' product'+(payloads.length===1?'':'s')+').'+(payloads[0]?.assigned_user_id?' Assigned to '+($('mReleaseTo').selectedOptions[0]?.text||'reseller')+'.':' Saved as General Customer / unassigned.'):'Stock movement saved successfully.');$('mQty').value='';$('mReason').value='';if($('mReleaseTo'))$('mReleaseTo').value='';$('paymentStatus').value='unpaid';$('mSet').value='0';$('extraStockOutItems').innerHTML='';await loadProducts();await loadMovements();if(type==='stock_out')await loadResellerNameDirectory();renderOverview();updateMovePreview()};
 
+
+function renderResellerOverview(){
+ if(currentRole!=='super_admin')return;
+ const host=$('resellerOverviewList');if(!host)return;
+ const search=($('roSearch')?.value||'').trim().toLowerCase(),filter=$('roStatus')?.value||'all';
+ const byId=new Map(),byLabel=new Map();
+ const resolveId=m=>{
+  if(m.assigned_user_id)return String(m.assigned_user_id);
+  const raw=String(m.reseller_name||'').trim().toLowerCase();
+  const match=users.find(u=>String(u.email||'').trim().toLowerCase()===raw||authEmail(u.username)===raw);
+  return match?.user_id?String(match.user_id):'';
+ };
+ users.filter(u=>u.role==='staff'&&u.active!==false&&u.user_id).forEach(u=>byId.set(String(u.user_id),{id:String(u.user_id),name:u.username||u.email||'Reseller',aliases:new Set(),transactions:[]}));
+ sharedReportMovements.filter(m=>m.movement_type==='stock_out').forEach(m=>{
+  const id=resolveId(m),raw=String(m.reseller_name||'').trim(),key=id||'label:'+String(raw||'General Customer').toLowerCase();
+  let group=id?byId.get(id):byLabel.get(key);
+  if(!group){group={id:'',name:raw||'General Customer',aliases:new Set(),transactions:[]};if(id)byId.set(id,group);else byLabel.set(key,group)}
+  if(raw&&raw.toLowerCase()!==String(group.name).toLowerCase())group.aliases.add(raw);
+  group.transactions.push(m);
+ });
+ const groups=[...byId.values(),...byLabel.values()].map(g=>{
+  const tx=g.transactions.slice().sort((a,b)=>new Date(b.movement_date||b.created_at)-new Date(a.movement_date||a.created_at));
+  let qty=0,total=0,paid=0,unpaidQty=0,paidQty=0,pendingProofs=0;
+  tx.forEach(m=>{
+   const q=Math.abs(Number(m.quantity)||0),t=Math.max(0,Number(m.payment_total)||0),p=Math.max(0,Number(m.amount_paid)||0),pq=Math.min(q,Math.max(0,Number(m.paid_quantity??(m.payment_status==='paid'?q:0))||0));
+   qty+=q;total+=t;paid+=p;paidQty+=pq;unpaidQty+=Math.max(0,q-pq);
+   pendingProofs+=paymentSubmissions.filter(x=>x.movement_id===m.id&&x.status==='pending').length;
+  });
+  const due=Math.max(0,total-paid),status=due<=0?'paid':paid>0?'partial':'unpaid';
+  return {...g,tx,qty,total,paid,due,paidQty,unpaidQty,pendingProofs,status};
+ }).sort((a,b)=>b.due-a.due||b.qty-a.qty||a.name.localeCompare(b.name));
+ const allTx=groups.flatMap(g=>g.tx),sum=key=>groups.reduce((n,g)=>n+g[key],0);
+ $('roQty').textContent=sum('qty').toLocaleString('en-PH');$('roTransactions').textContent=allTx.length.toLocaleString('en-PH');
+ $('roTotal').textContent=peso(sum('total'));$('roPaid').textContent=peso(sum('paid'));$('roDue').textContent=peso(sum('due'));$('roUnpaidQty').textContent=sum('unpaidQty').toLocaleString('en-PH');
+ const shown=groups.filter(g=>[g.name,...g.aliases,...g.tx.map(m=>m.inv_products?.name||'')].join(' ').toLowerCase().includes(search)&&(filter==='all'||g.status===filter));
+ $('roCount').textContent=shown.length+' reseller account'+(shown.length===1?'':'s')+' · '+shown.reduce((n,g)=>n+g.tx.length,0)+' transactions';
+ host.innerHTML=shown.length?shown.map(g=>{
+  const transactionRows=g.tx.map(m=>{
+   const q=Math.abs(Number(m.quantity)||0),total=Math.max(0,Number(m.payment_total)||0),paid=Math.max(0,Number(m.amount_paid)||0),due=Math.max(0,total-paid),paidQty=Math.min(q,Math.max(0,Number(m.paid_quantity??(m.payment_status==='paid'?q:0))||0)),unpaid=Math.max(0,q-paidQty),status=due<=0?'paid':paid>0?'partial':'unpaid',proofs=paymentSubmissions.filter(x=>x.movement_id===m.id).sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at)),updates=activities.filter(a=>a.entity_type==='stock_movement'&&a.entity_id===m.id&&a.action==='stock_payment_quantity_updated').sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+   const proofHtml=proofs.length?proofs.map(x=>'<div class="ro-proof-line"><div class="ro-proof-meta"><b>'+peso(x.amount)+' · '+esc(String(x.status||'submitted').toUpperCase())+'</b><small>'+esc(fmtDate(x.submitted_at))+(x.admin_note?' · '+esc(x.admin_note):'')+'</small></div><button type="button" class="btn soft" data-ro-proof="'+esc(x.id)+'">View screenshot</button></div><div class="ro-proof-preview hidden" id="ro-proof-preview-'+esc(x.id)+'"></div>').join(''):'<div class="ro-empty-account">No payment screenshot submitted for this transaction.</div>';
+   const auditHtml=updates.length?updates.map(a=>'<div class="ro-audit-line"><span>'+esc(fmtDate(a.created_at))+' · '+esc(a.summary||'Payment updated')+'<small style="display:block;color:#987c8b">By '+esc(userLabel(a.actor_email))+'</small></span><b>'+peso(a.after_data?.amount_paid||0)+' paid</b></div>').join(''):'<div class="ro-empty-account">No manual payment update history recorded.</div>';
+   const date=fmtDate(m.created_at||m.movement_date);
+   return '<tr><td><b>'+esc(date)+'</b><small style="display:block;color:#987c8b">'+esc(m.movement_date||'')+'</small></td><td><b>'+esc(m.inv_products?.name||'Product')+'</b><small style="display:block;color:#987c8b">'+(String(m.reason||m.notes||'').trim()?esc(String(m.reason||m.notes).trim()):'No release note')+'</small></td><td>'+q.toLocaleString()+'</td><td>'+paidQty.toLocaleString()+' / '+q+'<small style="display:block;color:#b42355">'+unpaid.toLocaleString()+' unpaid</small></td><td class="ro-amount">'+peso(total)+'</td><td class="ro-amount">'+peso(paid)+'</td><td class="ro-amount"><b style="color:'+(due>0?'#b42355':'#187348')+'">'+peso(due)+'</b></td><td><span class="ro-status '+status+'">'+status.toUpperCase()+'</span></td><td><details class="ro-transaction-more"><summary>'+proofs.length+' receipt'+(proofs.length===1?'':'s')+' · '+updates.length+' updates</summary><div class="ro-audit-block"><h4>PAYMENT RECEIPTS / SCREENSHOTS</h4>'+proofHtml+'</div><div class="ro-audit-block"><h4>PAYMENT UPDATE LOG</h4>'+auditHtml+'</div></details></td></tr>';
+  }).join('');
+  return '<article class="ro-reseller-card"><div class="ro-reseller-head"><div class="ro-reseller-identity"><small>RESELLER ACCOUNT '+(g.id?'· VERIFIED ACCOUNT':'· UNASSIGNED')+'</small><h3>'+esc(g.name)+'</h3><small style="margin-top:4px;letter-spacing:0">'+g.tx.length+' stock-out transaction'+(g.tx.length===1?'':'s')+' · '+g.pendingProofs+' pending proof'+(g.pendingProofs===1?'':'s')+'</small></div><div class="ro-mini-metric"><small>Stocks received</small><b>'+g.qty.toLocaleString()+'</b></div><div class="ro-mini-metric"><small>Paid vials</small><b>'+g.paidQty.toLocaleString()+'</b></div><div class="ro-mini-metric"><small>Unpaid vials</small><b style="color:#b42355">'+g.unpaidQty.toLocaleString()+'</b></div><div class="ro-mini-metric balance"><small>Balance due</small><b>'+peso(g.due)+'</b></div><span class="ro-status '+g.status+'">'+g.status.toUpperCase()+'</span></div><div class="ro-details"><details><summary>VIEW ALL '+g.tx.length+' STOCK-OUT TRANSACTIONS · '+peso(g.total)+' TOTAL</summary><div class="ro-table-wrap"><table class="ro-table"><thead><tr><th>DATE</th><th>PRODUCT / NOTE</th><th>QTY OUT</th><th>PAID VIALS</th><th>TOTAL</th><th>PAID</th><th>BALANCE</th><th>STATUS</th><th>RECEIPTS / LOGS</th></tr></thead><tbody>'+transactionRows+'</tbody></table></div></details></div></article>';
+ }).join(''):'<div class="empty">No reseller transactions match these filters.</div>';
+ host.querySelectorAll('[data-ro-proof]').forEach(btn=>btn.onclick=async()=>{
+  const proof=paymentSubmissions.find(x=>x.id===btn.dataset.roProof);if(!proof)return;
+  const target=$('ro-proof-preview-'+proof.id);if(!target)return;
+  if(!target.classList.contains('hidden')&&target.innerHTML){target.classList.add('hidden');btn.textContent='View screenshot';return}
+  btn.disabled=true;btn.textContent='Opening…';
+  const {data,error}=await db.storage.from('sd-payment-proofs').createSignedUrl(proof.proof_path,300);
+  if(error){alert('Could not open payment screenshot: '+error.message);btn.disabled=false;btn.textContent='View screenshot';return}
+  target.innerHTML='<a href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">Open full screenshot ↗</a><img src="'+esc(data.signedUrl)+'" alt="Payment receipt screenshot">';
+  target.classList.remove('hidden');btn.disabled=false;btn.textContent='Hide screenshot';
+ });
+}
+$('roSearch')?.addEventListener('input',renderResellerOverview);
+$('roStatus')?.addEventListener('change',renderResellerOverview);
+$('refreshResellerOverview')?.addEventListener('click',async()=>{const btn=$('refreshResellerOverview');btn.disabled=true;btn.textContent='Refreshing…';await loadAll();btn.disabled=false;btn.textContent='↻ Refresh data'});
 function renderResellerDashboardDirectory(){
  const host=$('resellerDashboardDirectory');if(!host)return;
  const grouped=new Map();
