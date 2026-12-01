@@ -3341,6 +3341,56 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
 #appView .ur-payment-row .ur-transaction-note>b{flex:0 0 auto;color:#a51e59;font-size:12px;letter-spacing:.6px}
 #appView .ur-payment-row .ur-transaction-note button{flex:0 0 auto;margin-left:auto!important;font-size:11px!important;padding:6px 10px!important}
 @media(max-width:600px){#appView .ur-payment-row{grid-template-columns:minmax(0,1fr) auto;row-gap:7px}#appView .ur-payment-row .ur-transaction-note{grid-column:1/-1;font-size:13px;padding:11px 12px}#appView .ur-payment-row .ur-transaction-note button{margin-left:0!important}}
+
+/* Reseller directory layout fix — prevent horizontal overflow on every screen */
+#page-reseller-dashboard,
+#page-reseller-dashboard > .card,
+#page-reseller-dashboard #resellerDashboardDirectory {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#page-reseller-dashboard {
+  overflow-x: clip !important;
+}
+#page-reseller-dashboard #resellerDashboardDirectory.user-report-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+}
+#page-reseller-dashboard #resellerDashboardDirectory .user-report-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#page-reseller-dashboard #resellerDashboardDirectory .user-report-head,
+#page-reseller-dashboard #resellerDashboardDirectory .user-report-head > div:first-child {
+  min-width: 0 !important;
+}
+#page-reseller-dashboard #resellerDashboardDirectory .user-report-head h3 {
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+}
+@media (max-width: 850px) {
+  #page-reseller-dashboard #resellerDashboardDirectory.user-report-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 650px) {
+  #page-reseller-dashboard > .card:not(.dashboard-welcome) {
+    padding: 14px !important;
+  }
+  #page-reseller-dashboard #resellerDashboardDirectory .user-report-card {
+    padding: 15px !important;
+  }
+  #page-reseller-dashboard #resellerDashboardDirectory .user-report-head h3 {
+    font-size: 16px !important;
+  }
+}
 </style>
 </head>
 <body>
