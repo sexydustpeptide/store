@@ -3392,55 +3392,58 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
   }
 }
 
-/* Reseller overview — single full-width ledger */
+/* Reseller records — one complete section per reseller */
 #appView .ro-shell{padding:clamp(14px,2vw,28px)!important}
-#appView .ro-page-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 2px 22px;border-bottom:1px solid #f0dce5}
+#appView .ro-page-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 2px 20px;border-bottom:1px solid #f0dce5}
 #appView .ro-page-head h2{font:italic 34px Georgia;color:var(--wine);margin:5px 0}
 #appView .ro-page-head p{margin:0;color:#8d7782;font-size:13px}
 #appView .ro-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#b45b7e}
-#appView .ro-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 11px}
-#appView .ro-section-title h3{font:italic 23px Georgia;color:var(--wine);margin:0}
-#appView .ro-section-title p{margin:4px 0 0;color:#9a8490;font-size:11px}
-#appView .ro-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0}
-#appView .ro-stats .stat{min-width:0;min-height:105px;padding:15px!important}
-#appView .ro-stats .stat strong{font-size:clamp(21px,2vw,28px);overflow-wrap:anywhere}
-#appView .ro-stats .stat>span{display:block;margin-top:5px;color:#9a7787;font-size:10px}
-#appView .ro-due-stat{border-color:#e7a7bb!important;background:linear-gradient(145deg,#fff7fa,#ffe8ef)!important}
-#appView .ro-due-stat strong,#appView .ro-due{color:#b42355!important}
+#appView .ro-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+#appView .ro-stats .stat{min-width:0;min-height:88px;padding:13px!important}
+#appView .ro-stats .stat strong{font-size:clamp(20px,2vw,27px);overflow-wrap:anywhere}
+#appView .ro-due-stat{background:#fff4f7!important;border-color:#e7a7bb!important}
+#appView .ro-due{color:#b42355!important}
 #appView .ro-paid{color:#187348!important}
-#appView .ro-controls{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(170px,.8fr) minmax(150px,.7fr);gap:10px;align-items:end;margin:12px 0 15px}
-#appView .ro-controls>div{display:flex;flex-direction:column;gap:5px}
-#appView .ro-controls label{font-size:10px;font-weight:800;letter-spacing:.6px;color:#906579;text-transform:uppercase}
-#appView .ro-controls input,#appView .ro-controls select{width:100%;min-height:42px;padding:9px 12px;border:1px solid #ead7df;border-radius:10px;background:#fff}
-#appView .ro-count{font-size:11px;color:#987c8b;white-space:nowrap}
-#appView .ro-table-wrap{width:100%;overflow:auto;border:1px solid #eedbe4;border-radius:13px;background:#fff}
-#appView .ro-table{width:100%;border-collapse:collapse;font-size:11px}
-#appView .ro-table th{padding:12px 10px;text-align:left;white-space:nowrap;background:#fff6fa;color:#906579;font-size:9px;letter-spacing:.6px;border-bottom:1px solid #eedbe4}
-#appView .ro-table td{padding:12px 10px;vertical-align:top;border-bottom:1px solid #f4e8ed}
-#appView .ro-summary-table{min-width:680px}
-#appView .ro-orders-table{min-width:1050px}
-#appView .ro-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
-#appView .ro-ref{display:block;margin-top:4px;color:#987c8b;font-size:9px;max-width:220px;white-space:normal}
-#appView .ro-product-line{display:flex;justify-content:space-between;gap:12px;min-width:160px;padding:3px 0;border-bottom:1px dashed #f1e2e9}
-#appView .ro-product-line:last-child{border:0}
-#appView .ro-product-line b{color:#71364f}
-#appView .ro-product-line span{white-space:nowrap;color:#806e76}
-#appView .ro-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.3px;white-space:nowrap}
+#appView .ro-filter{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:18px 0}
+#appView .ro-filter>div{display:flex;flex-direction:column;gap:5px;width:min(100%,460px)}
+#appView .ro-filter label{font-size:10px;font-weight:800;letter-spacing:.7px;color:#906579;text-transform:uppercase}
+#appView .ro-filter input{width:100%;min-height:43px;padding:10px 13px;border:1px solid #ead7df;border-radius:10px}
+#appView .ro-count{font-size:11px;color:#987c8b}
+#appView .ro-reseller-list{display:grid;gap:18px}
+#appView .ro-person{border:1px solid #ecd5df;border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(113,59,85,.04)}
+#appView .ro-person-head{padding:18px;background:linear-gradient(110deg,#fff7fa,#fff 70%);border-bottom:1px solid #f0dce5}
+#appView .ro-person-name h3{font:italic 25px Georgia;color:#71364f;margin:4px 0}
+#appView .ro-person-name>small{color:#987c8b;font-size:10px;overflow-wrap:anywhere}
+#appView .ro-person-metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+#appView .ro-person-metrics>div{min-width:0;padding:9px 10px;background:#fff;border:1px solid #f1e3e9;border-radius:10px}
+#appView .ro-person-metrics small{display:block;color:#987c8b;font-size:9px;text-transform:uppercase;letter-spacing:.4px}
+#appView .ro-person-metrics b{display:block;margin-top:4px;color:#71364f;font-size:13px;overflow-wrap:anywhere}
+#appView .ro-person-status{display:flex;align-items:center;gap:10px;margin-top:12px}
+#appView .ro-person-status small{color:#987c8b;font-size:10px}
+#appView .ro-status{display:inline-flex;padding:5px 9px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.3px;white-space:nowrap}
 #appView .ro-status.paid{background:#e7f7ef;color:#187348}
 #appView .ro-status.partial{background:#fff2d9;color:#96600c}
 #appView .ro-status.unpaid{background:#ffe8ed;color:#b42355}
-#appView .ro-transaction-more{min-width:145px}
-#appView .ro-transaction-more summary{cursor:pointer;color:#96385e;font-weight:750;white-space:nowrap}
+#appView .ro-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 8px}
+#appView .ro-history-heading h4{font:italic 19px Georgia;color:#71364f;margin:0}
+#appView .ro-history-heading span{font-size:10px;color:#987c8b}
+#appView .ro-history{padding:0 14px 14px;display:grid;gap:9px}
+#appView .ro-tx{border:1px solid #f0e0e7;border-radius:12px;overflow:hidden}
+#appView .ro-tx-main{display:grid;grid-template-columns:1.05fr 1.35fr .8fr .8fr .8fr .8fr auto;gap:12px;align-items:center;padding:13px}
+#appView .ro-tx-main>div{min-width:0}
+#appView .ro-tx-main small{display:block;color:#987c8b;font-size:8px;font-weight:800;letter-spacing:.6px;margin-bottom:4px}
+#appView .ro-tx-main b{display:block;color:#71364f;font-size:11px;overflow-wrap:anywhere}
+#appView .ro-tx-main span:not(.ro-status){display:block;color:#987c8b;font-size:9px;margin-top:3px;overflow-wrap:anywhere}
+#appView .ro-tx-records{display:flex;gap:18px;flex-wrap:wrap;padding:9px 13px;border-top:1px solid #f3e7ec;background:#fffafd}
+#appView .ro-tx-records details{flex:1;min-width:220px}
+#appView .ro-tx-records summary{cursor:pointer;color:#96385e;font-size:10px;font-weight:750}
 #appView .ro-proof-line,#appView .ro-audit-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f4e4eb;font-size:10px}
-#appView .ro-proof-meta{min-width:0}
-#appView .ro-proof-meta b{display:block;color:#71364f}
-#appView .ro-proof-meta small{display:block;color:#987c8b;margin-top:3px;overflow-wrap:anywhere}
+#appView .ro-proof-line small,#appView .ro-audit-line small{display:block;color:#987c8b;margin-top:3px}
 #appView .ro-proof-preview{padding:8px 0}
-#appView .ro-proof-preview img{display:block;max-width:min(100%,420px);max-height:420px;object-fit:contain;border:1px solid #eed4df;border-radius:12px;background:#fff}
-#appView .ro-audit-block{margin-top:8px;padding:10px 12px;border-radius:11px;background:#fff8fb}
-#appView .ro-audit-block h4{margin:0 0 5px;font-size:10px;letter-spacing:.7px}
-#appView .ro-empty-account{padding:12px;color:#9a7c8c;font-size:11px}
-@media(max-width:760px){#appView .ro-page-head{align-items:flex-start;flex-direction:column}#appView .ro-page-head button{width:100%}#appView .ro-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#appView .ro-stats .stat{min-height:92px;padding:11px!important}#appView .ro-controls{grid-template-columns:1fr;gap:8px}#appView .ro-orders-heading{align-items:flex-start;flex-direction:column}#appView .ro-table{font-size:10px}#appView .ro-table th,#appView .ro-table td{padding:10px 8px}}
+#appView .ro-proof-preview img{display:block;max-width:min(100%,380px);max-height:380px;object-fit:contain;border:1px solid #eed4df;border-radius:10px;background:#fff}
+#appView .ro-empty{padding:10px 0;color:#9a7c8c;font-size:10px}
+@media(max-width:1100px){#appView .ro-person-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}#appView .ro-tx-main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){#appView .ro-page-head{align-items:flex-start;flex-direction:column}#appView .ro-page-head button{width:100%}#appView .ro-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#appView .ro-filter{align-items:stretch;flex-direction:column}#appView .ro-filter>div{width:100%}#appView .ro-person-head{padding:13px}#appView .ro-person-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#appView .ro-history{padding:0 8px 10px}#appView .ro-tx-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:11px}#appView .ro-tx-main .ro-status{justify-self:start}#appView .ro-tx-records{padding:9px;display:block}#appView .ro-tx-records details{margin:7px 0}}
 </style>
 </head>
 <body>
@@ -3520,21 +3523,17 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
   </section>
   <section id="page-reseller-overview" class="hidden">
    <div class="card ro-shell">
-    <div class="ro-page-head"><div><span class="ro-eyebrow">SEXY DUST · MASTER ADMIN LEDGER</span><h2>Reseller & Order Management</h2><p>One complete page for every reseller, consolidated order, stock release, payment balance and proof of payment.</p></div><button id="refreshResellerOverview" class="btn soft">↻ Refresh data</button></div>
-    <div class="ro-section-title"><div><h3>Business overview</h3><p>Combined totals across all reseller accounts</p></div></div>
+    <div class="ro-page-head"><div><span class="ro-eyebrow">SEXY DUST · RESELLER RECORDS</span><h2>Reseller Records</h2><p>Each reseller has one complete record section. All of their stock releases, payments, balances and receipts stay together.</p></div><button id="refreshResellerOverview" class="btn soft">↻ Refresh records</button></div>
     <div class="stats ro-stats">
-     <div class="card stat"><small>Total stock released</small><strong id="roQty">0</strong><span>All reseller stock-outs</span></div>
-     <div class="card stat"><small>Consolidated orders</small><strong id="roTransactions">0</strong><span>Grouped order records</span></div>
-     <div class="card stat"><small>Total order value</small><strong id="roTotal">₱0.00</strong><span>Total amount billed</span></div>
-     <div class="card stat"><small>Total payments received</small><strong id="roPaid">₱0.00</strong><span>Recorded payments</span></div>
-     <div class="card stat ro-due-stat"><small>Total unpaid balance</small><strong id="roDue">₱0.00</strong><span>Outstanding across all resellers</span></div>
-     <div class="card stat"><small>Unpaid stock quantity</small><strong id="roUnpaidQty">0</strong><span>Units not yet paid</span></div>
+     <div class="card stat"><small>Total resellers</small><strong id="roResellerCount">0</strong></div>
+     <div class="card stat"><small>Total stock released</small><strong id="roQty">0</strong></div>
+     <div class="card stat"><small>Total transactions</small><strong id="roTransactions">0</strong></div>
+     <div class="card stat"><small>Total amount</small><strong id="roTotal">₱0.00</strong></div>
+     <div class="card stat"><small>Payments received</small><strong id="roPaid">₱0.00</strong></div>
+     <div class="card stat ro-due-stat"><small>Outstanding balance</small><strong id="roDue">₱0.00</strong></div>
     </div>
-    <div class="ro-section-title"><div><h3>Reseller account summary</h3><p>One line per account · totals automatically combined</p></div><span class="ro-count" id="roResellerCount"></span></div>
-    <div class="ro-table-wrap"><table class="ro-table ro-summary-table"><thead><tr><th>RESELLER</th><th>ORDERS</th><th>STOCK OUT</th><th>TOTAL BILLED</th><th>PAID</th><th>BALANCE DUE</th><th>STATUS</th></tr></thead><tbody id="roResellerRows"><tr><td colspan="7" class="empty">Loading reseller accounts…</td></tr></tbody></table></div>
-    <div class="ro-section-title ro-orders-heading"><div><h3>All consolidated orders</h3><p>Each order is shown once, with all products, quantities, payment details and receipt records together.</p></div><span class="ro-count" id="roCount">Loading orders…</span></div>
-    <div class="ro-controls"><div><label for="roSearch">Search all orders</label><input id="roSearch" type="search" placeholder="Reseller, product, order note…"></div><div><label for="roResellerFilter">Reseller account</label><select id="roResellerFilter"><option value="all">All resellers</option></select></div><div><label for="roStatus">Payment status</label><select id="roStatus"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partially paid</option><option value="paid">Fully paid</option></select></div></div>
-    <div class="ro-table-wrap ro-orders-wrap"><table class="ro-table ro-orders-table"><thead><tr><th>ORDER DATE / REFERENCE</th><th>RESELLER</th><th>PRODUCTS & QUANTITY</th><th>QTY OUT</th><th>ORDER TOTAL</th><th>PAID</th><th>BALANCE</th><th>STATUS</th><th>PROOFS / HISTORY</th></tr></thead><tbody id="resellerOverviewList"><tr><td colspan="9" class="empty">Loading consolidated orders…</td></tr></tbody></table></div>
+    <div class="ro-filter"><div><label for="roSearch">Find reseller</label><input id="roSearch" type="search" placeholder="Search reseller name or email…"></div><span id="roCount" class="ro-count">Loading reseller records…</span></div>
+    <div id="resellerOverviewList" class="ro-reseller-list"><div class="empty">Loading reseller records…</div></div>
    </div>
   </section>
   <section id="page-user-report" class="hidden">
@@ -3951,68 +3950,64 @@ const payloads=rows.map(line=>{const p=products.find(x=>x.id===line.productId),q
 function renderResellerOverview(){
  if(currentRole!=='super_admin')return;
  const host=$('resellerOverviewList');if(!host)return;
- const search=($('roSearch')?.value||'').trim().toLowerCase(),filter=$('roStatus')?.value||'all',resellerFilter=$('roResellerFilter')?.value||'all';
- const resolveAccount=m=>{
-  if(m.assigned_user_id){const id=String(m.assigned_user_id),u=users.find(x=>String(x.user_id)===id);return {id,name:u?.username||resellerNameById[id]||m.reseller_name||'Reseller'}}
-  const raw=String(m.reseller_name||'').trim(),match=users.find(u=>String(u.email||'').trim().toLowerCase()===raw.toLowerCase()||authEmail(u.username)===raw.toLowerCase());
-  if(match?.user_id)return {id:String(match.user_id),name:match.username||raw||'Reseller'};
-  return {id:'label:'+raw.toLowerCase(),name:raw||'General Customer'};
+ const term=($('roSearch')?.value||'').trim().toLowerCase();
+ const byId=new Map(),byLabel=new Map();
+ const identify=m=>{
+  const assigned=String(m.assigned_user_id||'').trim();
+  if(assigned){const u=users.find(x=>String(x.user_id)===assigned);return {key:'user:'+assigned,id:assigned,name:u?.username||resellerNameById[assigned]||m.reseller_name||'Reseller',email:u?.email||m.assigned_user_email||''}}
+  const raw=String(m.reseller_name||m.created_by_email||'').trim();
+  const match=users.find(u=>String(u.email||'').trim().toLowerCase()===raw.toLowerCase()||authEmail(u.username)===raw.toLowerCase());
+  if(match?.user_id)return {key:'user:'+String(match.user_id),id:String(match.user_id),name:match.username||raw,email:match.email||''};
+  return {key:'label:'+raw.toLowerCase(),id:'',name:raw||'Unassigned',email:m.created_by_email||''};
  };
- const orderMap=new Map();
+ users.filter(u=>u.role==='staff'&&u.active!==false&&u.user_id).forEach(u=>byId.set('user:'+String(u.user_id),{key:'user:'+String(u.user_id),id:String(u.user_id),name:u.username||u.email||'Reseller',email:u.email||'',aliases:new Set(),tx:[]}));
  sharedReportMovements.filter(m=>m.movement_type==='stock_out').forEach(m=>{
-  const account=resolveAccount(m),stamp=String(m.created_at||m.movement_date||''),reason=String(m.reason||m.notes||'').trim();
-  // A multi-product release is inserted as one batch; identical account, timestamp and note form one order.
-  const key=[account.id,stamp,reason].join('|');
-  if(!orderMap.has(key))orderMap.set(key,{key,account,created_at:m.created_at||m.movement_date,reason,lines:[]});
-  orderMap.get(key).lines.push(m);
+  const person=identify(m);let g=byId.get(person.key)||byLabel.get(person.key);
+  if(!g){g={...person,aliases:new Set(),tx:[]};if(person.id)byId.set(person.key,g);else byLabel.set(person.key,g)}
+  const oldName=String(m.reseller_name||'').trim();if(oldName&&oldName.toLowerCase()!==g.name.toLowerCase())g.aliases.add(oldName);
+  g.tx.push(m);
  });
- const orders=[...orderMap.values()].map(o=>{
-  o.lines.sort((a,b)=>(a.inv_products?.name||'').localeCompare(b.inv_products?.name||''));
-  o.qty=o.lines.reduce((n,m)=>n+Math.abs(Number(m.quantity)||0),0);
-  o.total=o.lines.reduce((n,m)=>n+Math.max(0,Number(m.payment_total)||0),0);
-  o.paid=o.lines.reduce((n,m)=>n+Math.max(0,Number(m.amount_paid)||0),0);
-  o.paidQty=o.lines.reduce((n,m)=>{const q=Math.abs(Number(m.quantity)||0);return n+Math.min(q,Math.max(0,Number(m.paid_quantity??(m.payment_status==='paid'?q:0))||0))},0);
-  o.unpaidQty=Math.max(0,o.qty-o.paidQty);o.due=Math.max(0,o.total-o.paid);
-  o.status=o.due<=0?'paid':o.paid>0?'partial':'unpaid';
-  o.proofs=o.lines.flatMap(m=>paymentSubmissions.filter(x=>x.movement_id===m.id).map(x=>({...x,movement_id:m.id}))).sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at));
-  o.updates=o.lines.flatMap(m=>activities.filter(a=>a.entity_type==='stock_movement'&&a.entity_id===m.id&&a.action==='stock_payment_quantity_updated'));
-  return o;
- }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
- const resellerMap=new Map();
- orders.forEach(o=>{const k=o.account.id;if(!resellerMap.has(k))resellerMap.set(k,{...o.account,orders:0,qty:0,total:0,paid:0,due:0,unpaidQty:0});const g=resellerMap.get(k);g.orders++;['qty','total','paid','due','unpaidQty'].forEach(k=>g[k]+=o[k])});
- const resellers=[...resellerMap.values()].sort((a,b)=>b.due-a.due||a.name.localeCompare(b.name));
- const sum=k=>orders.reduce((n,o)=>n+o[k],0);
- $('roQty').textContent=sum('qty').toLocaleString('en-PH');$('roTransactions').textContent=orders.length.toLocaleString('en-PH');
- $('roTotal').textContent=peso(sum('total'));$('roPaid').textContent=peso(sum('paid'));$('roDue').textContent=peso(sum('due'));$('roUnpaidQty').textContent=sum('unpaidQty').toLocaleString('en-PH');
- $('roResellerCount').textContent=resellers.length+' reseller accounts';
- $('roResellerRows').innerHTML=resellers.map(g=>{const status=g.due<=0?'paid':g.paid>0?'partial':'unpaid';return '<tr><td><b>'+esc(g.name)+'</b></td><td>'+g.orders+'</td><td>'+g.qty.toLocaleString('en-PH')+'</td><td class="ro-amount">'+peso(g.total)+'</td><td class="ro-amount">'+peso(g.paid)+'</td><td class="ro-amount"><b class="'+(g.due>0?'ro-due':'ro-paid')+'">'+peso(g.due)+'</b></td><td><span class="ro-status '+status+'">'+status.toUpperCase()+'</span></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No reseller stock-out records found.</td></tr>';
- const sel=$('roResellerFilter'),previous=resellerFilter;
- const options='<option value="all">All resellers</option>'+resellers.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('');
- if(sel){sel.innerHTML=options;sel.value=[...sel.options].some(x=>x.value===previous)?previous:'all'}
- const shown=orders.filter(o=>(filter==='all'||o.status===filter)&&(resellerFilter==='all'||o.account.id===resellerFilter)&&[o.account.name,o.reason,...o.lines.map(m=>m.inv_products?.name||'')].join(' ').toLowerCase().includes(search));
- $('roCount').textContent=shown.length+' consolidated order'+(shown.length===1?'':'s')+' · '+shown.reduce((n,o)=>n+o.qty,0).toLocaleString('en-PH')+' units';
- host.innerHTML=shown.map(o=>{
-  const productLines=o.lines.map(m=>'<div class="ro-product-line"><b>'+esc(m.inv_products?.name||'Product')+'</b><span>'+Math.abs(Number(m.quantity)||0).toLocaleString('en-PH')+' '+esc(m.inv_products?.unit||'pcs')+'</span></div>').join('');
-  const proofHtml=o.proofs.length?o.proofs.map(x=>'<div class="ro-proof-line"><div class="ro-proof-meta"><b>'+peso(x.amount)+' · '+esc(String(x.status||'submitted').toUpperCase())+'</b><small>'+esc(fmtDate(x.submitted_at))+(x.admin_note?' · '+esc(x.admin_note):'')+'</small></div><button type="button" class="btn soft" data-ro-proof="'+esc(x.id)+'">View screenshot</button></div><div class="ro-proof-preview hidden" id="ro-proof-preview-'+esc(x.id)+'"></div>').join(''):'<div class="ro-empty-account">No payment screenshots submitted.</div>';
-  const auditHtml=o.updates.length?o.updates.map(a=>'<div class="ro-audit-line"><span>'+esc(fmtDate(a.created_at))+' · '+esc(a.summary||'Payment updated')+'<small style="display:block;color:#987c8b">By '+esc(userLabel(a.actor_email))+'</small></span><b>'+peso(a.after_data?.amount_paid||0)+' paid</b></div>').join(''):'<div class="ro-empty-account">No manual payment update history recorded.</div>';
-  const date=o.created_at?fmtDate(o.created_at):'Date unavailable',ref=o.reason||'No order note / reference';
-  return '<tr><td><b>'+esc(date)+'</b><small class="ro-ref">'+esc(ref)+'</small><small class="ro-ref">'+o.lines.length+' product line'+(o.lines.length===1?'':'s')+'</small></td><td><b>'+esc(o.account.name)+'</b></td><td>'+productLines+'</td><td><b>'+o.qty.toLocaleString('en-PH')+'</b><small class="ro-ref">'+o.paidQty+' paid · '+o.unpaidQty+' unpaid units</small></td><td class="ro-amount"><b>'+peso(o.total)+'</b></td><td class="ro-amount">'+peso(o.paid)+'</td><td class="ro-amount"><b class="'+(o.due>0?'ro-due':'ro-paid')+'">'+peso(o.due)+'</b></td><td><span class="ro-status '+o.status+'">'+o.status.toUpperCase()+'</span></td><td><details class="ro-transaction-more"><summary>'+o.proofs.length+' receipt'+(o.proofs.length===1?'':'s')+' · '+o.updates.length+' updates</summary><div class="ro-audit-block"><h4>PAYMENT RECEIPTS / SCREENSHOTS</h4>'+proofHtml+'</div><div class="ro-audit-block"><h4>PAYMENT UPDATE LOG</h4>'+auditHtml+'</div></details></td></tr>';
- }).join('')||'<tr><td colspan="9" class="empty">No orders match your search or filters.</td></tr>';
+ const groups=[...byId.values(),...byLabel.values()].map(g=>{
+  g.tx.sort((a,b)=>new Date(b.movement_date||b.created_at)-new Date(a.movement_date||a.created_at));
+  g.qty=g.tx.reduce((n,m)=>n+Math.abs(Number(m.quantity)||0),0);
+  g.total=g.tx.reduce((n,m)=>n+Math.max(0,Number(m.payment_total)||0),0);
+  g.paid=g.tx.reduce((n,m)=>n+Math.max(0,Number(m.amount_paid)||0),0);
+  g.due=Math.max(0,g.total-g.paid);
+  g.paidQty=g.tx.reduce((n,m)=>{const q=Math.abs(Number(m.quantity)||0);return n+Math.min(q,Math.max(0,Number(m.paid_quantity??(m.payment_status==='paid'?q:0))||0))},0);
+  g.unpaidQty=Math.max(0,g.qty-g.paidQty);
+  g.pending=g.tx.reduce((n,m)=>n+paymentSubmissions.filter(x=>x.movement_id===m.id&&x.status==='pending').length,0);
+  g.status=g.due<=0?'paid':g.paid>0?'partial':'unpaid';return g;
+ }).sort((a,b)=>b.due-a.due||b.qty-a.qty||a.name.localeCompare(b.name));
+ const sum=k=>groups.reduce((n,g)=>n+g[k],0),allTx=groups.reduce((n,g)=>n+g.tx.length,0);
+ $('roResellerCount').textContent=groups.length.toLocaleString('en-PH');
+ $('roQty').textContent=sum('qty').toLocaleString('en-PH');$('roTransactions').textContent=allTx.toLocaleString('en-PH');
+ $('roTotal').textContent=peso(sum('total'));$('roPaid').textContent=peso(sum('paid'));$('roDue').textContent=peso(sum('due'));
+ const shown=groups.filter(g=>[g.name,g.email,...g.aliases].join(' ').toLowerCase().includes(term));
+ $('roCount').textContent=shown.length+' reseller record'+(shown.length===1?'':'s');
+ host.innerHTML=shown.map(g=>{
+  const rows=g.tx.map(m=>{
+   const q=Math.abs(Number(m.quantity)||0),total=Math.max(0,Number(m.payment_total)||0),paid=Math.max(0,Number(m.amount_paid)||0),due=Math.max(0,total-paid),paidQty=Math.min(q,Math.max(0,Number(m.paid_quantity??(m.payment_status==='paid'?q:0))||0)),unpaidQty=Math.max(0,q-paidQty),status=due<=0?'paid':paid>0?'partial':'unpaid';
+   const proofs=paymentSubmissions.filter(x=>x.movement_id===m.id).sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at));
+   const updates=activities.filter(a=>a.entity_type==='stock_movement'&&a.entity_id===m.id&&a.action==='stock_payment_quantity_updated').sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+   const proofBlock=proofs.length?proofs.map(x=>'<div class="ro-proof-line"><div><b>'+peso(x.amount)+' · '+esc(String(x.status||'submitted').toUpperCase())+'</b><small>'+esc(fmtDate(x.submitted_at))+(x.admin_note?' · '+esc(x.admin_note):'')+'</small></div><button class="btn soft" type="button" data-ro-proof="'+esc(x.id)+'">View receipt</button></div><div class="ro-proof-preview hidden" id="ro-proof-preview-'+esc(x.id)+'"></div>').join(''):'<div class="ro-empty">No receipt uploaded for this transaction.</div>';
+   const auditBlock=updates.length?updates.map(a=>'<div class="ro-audit-line"><span>'+esc(fmtDate(a.created_at))+' · '+esc(a.summary||'Payment updated')+'<small>By '+esc(userLabel(a.actor_email))+'</small></span><b>'+peso(a.after_data?.amount_paid||0)+'</b></div>').join(''):'<div class="ro-empty">No manual payment changes recorded.</div>';
+   return '<article class="ro-tx"><div class="ro-tx-main"><div class="ro-tx-date"><small>RELEASE DATE</small><b>'+esc(fmtDate(m.movement_date||m.created_at))+'</b><small>'+esc(m.created_at?new Date(m.created_at).toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'}):'')+'</small></div><div class="ro-tx-product"><small>PRODUCT / NOTES</small><b>'+esc(m.inv_products?.name||'Product')+'</b><span>'+esc(String(m.reason||m.notes||'No release note'))+'</span></div><div class="ro-tx-qty"><small>QTY RELEASED</small><b>'+q.toLocaleString('en-PH')+'</b><span>'+paidQty+' paid · '+unpaidQty+' unpaid</span></div><div class="ro-tx-money"><small>TOTAL</small><b>'+peso(total)+'</b></div><div class="ro-tx-money"><small>PAID</small><b class="ro-paid">'+peso(paid)+'</b></div><div class="ro-tx-money"><small>BALANCE</small><b class="'+(due>0?'ro-due':'ro-paid')+'">'+peso(due)+'</b></div><span class="ro-status '+status+'">'+status.toUpperCase()+'</span></div><div class="ro-tx-records"><details><summary>Payment receipts ('+proofs.length+')</summary>'+proofBlock+'</details><details><summary>Payment update history ('+updates.length+')</summary>'+auditBlock+'</details></div></article>';
+  }).join('');
+  return '<section class="ro-person"><header class="ro-person-head"><div class="ro-person-name"><span class="ro-eyebrow">RESELLER ACCOUNT</span><h3>'+esc(g.name)+'</h3><small>'+esc(g.email||'')+(g.aliases.size?' · Previous names: '+esc([...g.aliases].join(', ')):'')+'</small></div><div class="ro-person-metrics"><div><small>Transactions</small><b>'+g.tx.length+'</b></div><div><small>Stock received</small><b>'+g.qty.toLocaleString('en-PH')+'</b></div><div><small>Paid quantity</small><b>'+g.paidQty.toLocaleString('en-PH')+'</b></div><div><small>Unpaid quantity</small><b class="ro-due">'+g.unpaidQty.toLocaleString('en-PH')+'</b></div><div><small>Total billed</small><b>'+peso(g.total)+'</b></div><div><small>Paid amount</small><b class="ro-paid">'+peso(g.paid)+'</b></div><div><small>Balance due</small><b class="ro-due">'+peso(g.due)+'</b></div></div><div class="ro-person-status"><span class="ro-status '+g.status+'">'+g.status.toUpperCase()+'</span><small>'+g.pending+' pending payment proof'+(g.pending===1?'':'s')+'</small></div></header><div class="ro-history-heading"><h4>Complete transaction history</h4><span>'+g.tx.length+' records</span></div><div class="ro-history">'+(rows||'<div class="ro-empty">No stock-out records for this reseller yet.</div>')+'</div></section>';
+ }).join('')||'<div class="empty">No reseller accounts match your search.</div>';
  host.querySelectorAll('[data-ro-proof]').forEach(btn=>btn.onclick=async()=>{
   const proof=paymentSubmissions.find(x=>x.id===btn.dataset.roProof);if(!proof)return;
   const target=$('ro-proof-preview-'+proof.id);if(!target)return;
-  if(!target.classList.contains('hidden')&&target.innerHTML){target.classList.add('hidden');btn.textContent='View screenshot';return}
+  if(!target.classList.contains('hidden')&&target.innerHTML){target.classList.add('hidden');btn.textContent='View receipt';return}
   btn.disabled=true;btn.textContent='Opening…';
   const {data,error}=await db.storage.from('sd-payment-proofs').createSignedUrl(proof.proof_path,300);
-  if(error){alert('Could not open payment screenshot: '+error.message);btn.disabled=false;btn.textContent='View screenshot';return}
-  target.innerHTML='<a href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">Open full screenshot ↗</a><img src="'+esc(data.signedUrl)+'" alt="Payment receipt screenshot">';
-  target.classList.remove('hidden');btn.disabled=false;btn.textContent='Hide screenshot';
+  if(error){alert('Could not open receipt: '+error.message);btn.disabled=false;btn.textContent='View receipt';return}
+  target.innerHTML='<a href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">Open full screenshot ↗</a><img src="'+esc(data.signedUrl)+'" alt="Payment receipt">';
+  target.classList.remove('hidden');btn.disabled=false;btn.textContent='Hide receipt';
  });
 }
 $('roSearch')?.addEventListener('input',renderResellerOverview);
-$('roStatus')?.addEventListener('change',renderResellerOverview);
-$('roResellerFilter')?.addEventListener('change',renderResellerOverview);
-$('refreshResellerOverview')?.addEventListener('click',async()=>{const btn=$('refreshResellerOverview');btn.disabled=true;btn.textContent='Refreshing…';await loadAll();btn.disabled=false;btn.textContent='↻ Refresh data'});
+$('refreshResellerOverview')?.addEventListener('click',async()=>{const btn=$('refreshResellerOverview');btn.disabled=true;btn.textContent='Refreshing…';await loadAll();btn.disabled=false;btn.textContent='↻ Refresh records'});
 function renderResellerDashboardDirectory(){
  const host=$('resellerDashboardDirectory');if(!host)return;
  const grouped=new Map();
