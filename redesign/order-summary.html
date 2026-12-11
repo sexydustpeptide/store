@@ -71,6 +71,47 @@
 .invoice-poster .poster-foot{font:italic 24px 'Great Vibes','Brush Script MT',cursive;color:#6a123b;margin-top:19px}
 .invoice-poster .poster-foot small{margin-top:8px;color:#701b42}
 @media(max-width:560px){.invoice-preview{padding:8px}.invoice-poster{padding:24px 11px 18px}.invoice-poster .poster-brand{font-size:47px}.invoice-poster .poster-title{font-size:19px;padding:7px 20px}.invoice-meta{font-size:9px;padding:8px 9px}.prepared-label strong{font-size:22px}.invoice-table th{font-size:9px;padding:9px 3px}.invoice-table td{font-size:10px;padding:8px 3px}.invoice-vial{width:21px;height:31px;flex-basis:21px}.invoice-items{font-size:9px;padding:9px 3px}.invoice-total strong{font-size:24px}.invoice-total span{font-size:9px}.invoice-totals{font-size:12px}.invoice-poster .poster-foot{font-size:20px}}
+
+/* Final art direction: closely follow the supplied glossy satin invoice reference */
+.invoice-preview{padding:10px;background:linear-gradient(135deg,#f4b6cc,#fff4f8 42%,#d879a0 100%);border-radius:22px}
+.invoice-poster{max-width:760px;min-height:0;padding:25px 20px 24px;border:2px solid #e8a6c0;border-radius:18px;background:
+radial-gradient(circle at 7% 12%,#fff 0 1px,transparent 2px),radial-gradient(circle at 91% 16%,#fff 0 2px,transparent 3px),radial-gradient(circle at 76% 5%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 18% 88%,#fff 0 2px,transparent 3px),radial-gradient(circle at 88% 82%,#fff 0 2px,transparent 3px),
+radial-gradient(ellipse at 0% 0%,#fff 0,transparent 30%),radial-gradient(ellipse at 100% 0%,#f48bb5 0,transparent 30%),radial-gradient(ellipse at 0% 100%,#e978a4 0,transparent 34%),radial-gradient(ellipse at 100% 100%,#fff 0,transparent 25%),
+linear-gradient(135deg,#f9c7dc 0%,#fff2f7 18%,#f4b9d0 42%,#fff0f6 63%,#ef9fbd 83%,#ffe9f1 100%);
+box-shadow:0 14px 36px #8e1b4b35,inset 0 0 0 5px #fff8,inset 0 0 35px #c43e7540;isolation:isolate}
+.invoice-poster:before{content:"";position:absolute;inset:-2px;z-index:-1;opacity:1;pointer-events:none;background:
+radial-gradient(ellipse at 50% -12%,#fff9 0 18%,transparent 45%),
+radial-gradient(ellipse at 50% 115%,#b52e6544 0 15%,transparent 40%),
+linear-gradient(115deg,transparent 0 18%,#fff5 21%,transparent 28% 68%,#fff5 72%,transparent 79%);
+}
+.invoice-poster:after{inset:8px;border:1px solid #fff9;border-radius:12px;box-shadow:inset 0 0 18px #fff7}
+.invoice-watermark{display:none}
+.invoice-bow{left:-12px;top:-13px;width:165px;height:115px;opacity:1;transform:none;z-index:0;filter:drop-shadow(0 5px 5px #85264b45)}
+.invoice-bow:before,.invoice-bow:after{width:78px;height:58px;border:5px solid #f9c1d6;border-radius:80% 18% 75% 25%;background:linear-gradient(135deg,#fff 0%,#f7a9c6 24%,#c84478 48%,#fbd3e2 68%,#a82b5e 100%);box-shadow:inset 0 3px 7px #fff, inset 0 -5px 8px #8e1d4b66,0 2px 6px #8e1d4b40}
+.invoice-bow:before{left:0;top:2px;transform:rotate(28deg)}.invoice-bow:after{left:64px;top:0;transform:scaleX(-1) rotate(28deg)}
+.invoice-bow span{left:64px;top:38px;width:28px;height:28px;background:radial-gradient(circle at 30% 25%,#fff,#f4b3cc 38%,#a52d5c 85%);box-shadow:0 2px 5px #70133877}
+.invoice-bow i{left:65px;top:58px;width:42px;height:58px;border-left:7px solid #e994b4;border-radius:0 0 0 90%;filter:drop-shadow(2px 2px 2px #8d2c4d55)}
+.invoice-head{padding-top:9px;padding-bottom:12px;margin-bottom:12px}
+.invoice-poster .poster-brand{font-family:'Great Vibes','Brush Script MT',cursive;font-size:70px;line-height:1.08;font-weight:500;letter-spacing:-1.5px;color:#7d103f;text-shadow:0 1px #fff,0 3px 0 #f4c3d7,0 5px 10px #70123655}
+.invoice-poster .poster-sub{font-size:10px;letter-spacing:3px;color:#5f1738;text-shadow:0 1px #fff}
+.invoice-poster .poster-title{margin-top:14px;padding:8px 34px;border:2px solid #e6bd77;border-radius:28px;background:linear-gradient(180deg,#c13b75,#760d3e 48%,#4c082b 75%,#a52a5f);color:#fff3d9;text-shadow:0 2px 3px #39041d;box-shadow:inset 0 2px 7px #fff9,0 0 0 3px #fff8,0 5px 15px #7a164255;font:700 27px Georgia;letter-spacing:2px}
+.invoice-meta{margin:8px 0 17px;padding:10px 14px;border:1px solid #fff;border-radius:35px;background:linear-gradient(105deg,#fff9,#f8c5dce8 42%,#fff9);box-shadow:inset 0 2px 5px #fff,0 5px 12px #8d21422b;color:#5e1838;font-size:12px}
+.prepared-label{gap:8px}.prepared-label strong{font:italic 31px 'Great Vibes','Brush Script MT',cursive;color:#4f092d}
+.invoice-table{border:2px solid #fff;border-radius:18px;box-shadow:0 5px 18px #79153d35;background:#fff8;overflow:hidden}
+.invoice-table th{padding:12px 7px;background:linear-gradient(180deg,#d84c88 0%,#94134e 52%,#61082f 100%);color:#fff4e8;border-right:1px solid #f5b8d0;font:700 14px Georgia;letter-spacing:.5px;text-shadow:0 1px 2px #500526}
+.invoice-table td{padding:13px 8px;background:linear-gradient(100deg,#fff9fceF,#f9d9e7eF 50%,#fff7faeF);color:#53102f;border-color:#e8a9c1;font:700 15px Georgia}
+.invoice-vial{width:30px;height:42px;flex-basis:30px;border:1px solid #a62e5b;border-radius:7px 7px 9px 9px;background:linear-gradient(90deg,#d77d9e 0%,#fff 34%,#f9d7e4 68%,#b64b73 100%);box-shadow:inset 0 0 5px #fff,0 3px 6px #7d1d4233;color:#84224a}
+.invoice-vial:before{top:-6px;left:5px;width:18px;height:7px;background:linear-gradient(#9a1949,#f4a9c5);border:1px solid #8d1742}
+.invoice-totals{margin:13px 7px 0;color:#5d1537;font:17px Georgia}
+.invoice-totals>div{padding:3px 0}
+.invoice-bottom{margin-top:14px;gap:12px}
+.invoice-items{padding:13px 9px;border:1px solid #fff;border-radius:32px;background:linear-gradient(110deg,#fff,#f6c4d9 55%,#fff);box-shadow:inset 0 2px 5px #fff,0 4px 13px #8d21422b;color:#671536;font:700 12px Georgia}
+.invoice-total{padding:12px 9px;border:2px solid #eac17e;border-radius:30px;background:linear-gradient(145deg,#e34d8c 0%,#8d1049 48%,#51082e 70%,#c63c78 100%);box-shadow:inset 0 3px 8px #fff9,0 0 0 3px #fff9,0 6px 16px #75133e55;color:#fff4dc}
+.invoice-total span{font:700 13px Georgia;letter-spacing:1.6px}
+.invoice-total strong{font:700 38px Georgia;color:#fff1cc;text-shadow:0 2px 3px #500525}
+.invoice-poster .poster-foot{margin-top:19px;font:italic 27px 'Great Vibes','Brush Script MT',cursive;color:#5e1035;text-shadow:0 1px #fff}
+.invoice-poster .poster-foot small{margin-top:10px;font:700 10px Arial;letter-spacing:5px;color:#64163a}
+@media(max-width:560px){.invoice-preview{padding:6px}.invoice-poster{padding:22px 10px 18px}.invoice-bow{transform:scale(.78);transform-origin:top left}.invoice-poster .poster-brand{font-size:49px}.invoice-poster .poster-title{font-size:19px;padding:7px 18px}.invoice-meta{font-size:9px;padding:8px}.prepared-label strong{font-size:23px}.invoice-table th{font-size:9px;padding:9px 3px}.invoice-table td{font-size:10px;padding:8px 3px}.invoice-vial{width:22px;height:33px;flex-basis:22px}.invoice-bottom{gap:6px}.invoice-items{font-size:9px;padding:9px 3px}.invoice-total{padding:9px 4px}.invoice-total span{font-size:9px}.invoice-total strong{font-size:24px}.invoice-totals{font-size:12px}.invoice-poster .poster-foot{font-size:21px}}
 </style></head><body>
 <div id="loginView" class="wrap"><div class="login"><div class="brand">SEXY DUST<small>INVENTORY · ORDER SUMMARY MAKER</small></div><h1>Private Access</h1><p class="muted">Sign in using your existing Sexy Dust Inventory account.</p><form id="loginForm"><label>Username</label><input id="username" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button class="btn" style="width:100%;margin-top:15px">Log in</button></form><p id="loginMsg" class="muted"></p><a href="./" style="color:#8f3658">← Back to Inventory</a></div></div>
 <div id="app" class="wrap hidden">
