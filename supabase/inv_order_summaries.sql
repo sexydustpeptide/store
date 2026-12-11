@@ -5,6 +5,7 @@ create table public.inv_order_summaries (
   created_by uuid not null references auth.users(id) on delete cascade,
   customer_name text not null default '',
   summary_note text not null default '',
+  summary_date date not null default current_date,
   items jsonb not null default '[]'::jsonb,
   subtotal numeric(12,2) not null default 0 check (subtotal >= 0),
   discount_amount numeric(12,2) not null default 0 check (discount_amount >= 0),
