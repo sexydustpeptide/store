@@ -3545,6 +3545,24 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
 .rd-stockout-due-breakdown .due-line{padding-top:6px;border-top:1px solid #efd5e0;color:#a31b54;font-weight:800}
 .rd-stockout-pending-proof{margin-top:7px;padding:8px 10px;border-radius:9px;background:#fff7e7;border:1px solid #f0d99f;color:#795616;font-size:11px;line-height:1.5}
 @media(max-width:700px){.rd-billing-summary{grid-template-columns:1fr;padding:13px;gap:10px}.rd-billing-main{padding:15px}.rd-billing-breakdown>div{padding:10px 4px}.rd-billing-breakdown span{font-size:12px}.rd-billing-breakdown b{font-size:17px}}
+
+/* FINAL OVERRIDE: consolidated reseller ledger must occupy the full dashboard width */
+#appView #resellerDashboard .reseller-main-grid.sd-consolidated-reseller{
+ display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;
+ grid-auto-flow:row!important;align-items:stretch!important;justify-items:stretch!important;
+}
+#appView #resellerDashboard .reseller-main-grid.sd-consolidated-reseller>.sd-release-collection{
+ display:block!important;grid-column:1/-1!important;grid-row:auto!important;
+ width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+}
+#appView #resellerDashboard .sd-release-collection #rdStockOutHistory{width:100%!important;min-width:0!important;}
+#appView #resellerDashboard .sd-release-collection .sd-release-card{
+ width:100%!important;box-sizing:border-box!important;
+ grid-template-columns:minmax(130px,.78fr) minmax(190px,1.15fr) minmax(155px,1fr) minmax(185px,1.12fr) minmax(175px,1fr)!important;
+}
+@media(max-width:1250px){#appView #resellerDashboard .sd-release-collection .sd-release-card{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){#appView #resellerDashboard .sd-release-collection .sd-release-card{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
