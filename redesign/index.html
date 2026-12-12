@@ -3901,7 +3901,7 @@ function renderResellerDashboardDetails(){
   if(amount){amount.value=due.toFixed(2)}
   if(dueLabel)dueLabel.textContent='This release has '+peso(due)+' remaining. You may pay the full amount or enter a smaller partial payment.';
   let inline=card.querySelector('.rd-inline-payment');
-  if(!inline){inline=document.createElement('div');inline.className='rd-inline-payment';inline.innerHTML='<div class="rd-inline-payment-head"><strong>PAY THIS RELEASE</strong><button type="button" class="rd-inline-payment-close">Cancel</button></div>';action.replaceWith(inline);inline.querySelector('.rd-inline-payment-close').onclick=()=>{const back=document.createElement('div');back.className='rd-stockout-pay-action';back.innerHTML='<button type="button" class="btn primary rd-pay-now-btn" data-pay-now="'+esc(movementId)+'">PAY NOW · '+peso(due)+'</button><small>Pay this release directly here.</small>';inline.replaceWith(back);back.querySelector('[data-pay-now]').onclick=()=>back.querySelector('[data-pay-now]').dispatchEvent(new Event('click'));$('dashboardPayments').appendChild(form)}}
+  if(!inline){inline=document.createElement('div');inline.className='rd-inline-payment';inline.innerHTML='<div class="rd-inline-payment-head"><strong>PAY THIS RELEASE</strong><button type="button" class="rd-inline-payment-close">Cancel</button></div>';action.replaceWith(inline);inline.querySelector('.rd-inline-payment-close').onclick=()=>{$('dashboardPayments').appendChild(form);renderResellerDashboardDetails()}}
   inline.appendChild(form);
   form.scrollIntoView({behavior:'smooth',block:'center'});
   form.classList.add('rd-payment-target-highlight');setTimeout(()=>form.classList.remove('rd-payment-target-highlight'),1800);
