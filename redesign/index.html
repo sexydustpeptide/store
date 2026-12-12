@@ -3663,6 +3663,23 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
 #appView #resellerDashboard .sd-release-card .sd-release-items,#appView #resellerDashboard .sd-release-card .sd-release-note,#appView #resellerDashboard .sd-release-card .rd-stockout-due-breakdown,#appView #resellerDashboard .sd-release-card .sd-release-payment-history{border-radius:9px!important}
 #appView #resellerDashboard .sd-release-card .rd-stockout-pay-action{margin-top:14px!important;padding-top:12px!important;border-top:1px dashed #dfcbd5!important}
 #appView #resellerDashboard .sd-release-card+.sd-release-card{margin-top:0!important}
+
+/* Clean account summary: remove oversized burgundy block and improve readability */
+#appView #resellerDashboard .rd-billing-summary{display:grid!important;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr)!important;gap:18px!important;align-items:stretch!important;margin:14px 0 18px!important;padding:18px!important;border:1px solid #eadde3!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 12px rgba(75,35,52,.035)!important}
+#appView #resellerDashboard .rd-billing-main{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:5px!important;min-width:0!important;padding:15px 18px!important;border:1px solid #efdee6!important;border-left:4px solid #8a3154!important;border-radius:10px!important;background:#fbf6f8!important;color:#54263a!important}
+#appView #resellerDashboard .rd-billing-eyebrow{font-size:10px!important;font-weight:800!important;letter-spacing:1.2px!important;color:#8a536b!important}
+#appView #resellerDashboard .rd-billing-main h3{margin:3px 0 0!important;color:#604052!important;font:600 14px/1.4 inherit!important;letter-spacing:0!important}
+#appView #resellerDashboard .rd-billing-main>strong{display:block!important;margin:2px 0!important;color:#762c4a!important;font:750 clamp(27px,3vw,36px)/1.15 inherit!important;letter-spacing:-.5px!important;overflow-wrap:anywhere!important}
+#appView #resellerDashboard .rd-billing-main p{margin:2px 0 0!important;color:#81727a!important;font-size:11px!important;line-height:1.45!important}
+#appView #resellerDashboard .rd-billing-breakdown{display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;padding:0!important}
+#appView #resellerDashboard .rd-billing-breakdown>div{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;padding:11px 8px!important;border-bottom:1px solid #f0e8ec!important}
+#appView #resellerDashboard .rd-billing-breakdown>div:last-child{border-bottom:0!important}
+#appView #resellerDashboard .rd-billing-breakdown span{color:#76656e!important;font-size:12px!important;font-weight:550!important}
+#appView #resellerDashboard .rd-billing-breakdown b{color:#762c4a!important;font:700 16px/1.3 inherit!important;white-space:nowrap!important}
+#appView #resellerDashboard .rd-billing-breakdown b.approved{color:#23804d!important}
+#appView #resellerDashboard .rd-billing-breakdown b.pending{color:#a36b12!important}
+#appView #resellerDashboard .rd-billing-note{grid-column:1/-1!important;margin:0!important;padding:9px 12px!important;border:1px solid #eee5d3!important;border-radius:8px!important;background:#fffbf2!important;color:#76613c!important;font-size:10px!important;line-height:1.5!important}
+@media(max-width:760px){#appView #resellerDashboard .rd-billing-summary{grid-template-columns:minmax(0,1fr)!important;padding:12px!important;gap:10px!important}#appView #resellerDashboard .rd-billing-main{padding:13px!important}#appView #resellerDashboard .rd-billing-breakdown>div{padding:9px 4px!important}}
 </style>
 </head>
 <body>
