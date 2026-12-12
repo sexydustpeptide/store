@@ -3444,6 +3444,29 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
 #appView .ro-empty{padding:10px 0;color:#9a7c8c;font-size:10px}
 @media(max-width:1100px){#appView .ro-person-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}#appView .ro-tx-main{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){#appView .ro-page-head{align-items:flex-start;flex-direction:column}#appView .ro-page-head button{width:100%}#appView .ro-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#appView .ro-filter{align-items:stretch;flex-direction:column}#appView .ro-filter>div{width:100%}#appView .ro-person-head{padding:13px}#appView .ro-person-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#appView .ro-history{padding:0 8px 10px}#appView .ro-tx-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:11px}#appView .ro-tx-main .ro-status{justify-self:start}#appView .ro-tx-records{padding:9px;display:block}#appView .ro-tx-records details{margin:7px 0}}
+
+
+/* Reseller account statement: make the exact amount due unmistakable */
+.rd-billing-summary{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch;margin:14px 0 18px;padding:20px;border:1px solid #efc6d8;border-radius:20px;background:linear-gradient(120deg,#fff4f8 0%,#fff 54%,#fce7f0 100%);box-shadow:0 8px 22px rgba(145,35,83,.06)}
+.rd-billing-main{padding:8px 14px;border-radius:15px;background:linear-gradient(145deg,#8e1748,#bd3d75);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.rd-billing-eyebrow{font-size:10px;font-weight:850;letter-spacing:1.8px;color:#ffe1ec}
+.rd-billing-main h3{margin:7px 0 2px;color:#fff;font:700 19px Georgia,serif}
+.rd-billing-main>strong{font:800 clamp(30px,4vw,43px) Georgia,serif;line-height:1.2;overflow-wrap:anywhere}
+.rd-billing-main p{margin:7px 0 0;color:#ffeaf1;font-size:12px;line-height:1.5}
+.rd-billing-breakdown{display:grid;align-content:center;gap:0;padding:2px 5px}
+.rd-billing-breakdown>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid #efd9e3}
+.rd-billing-breakdown>div:last-child{border-bottom:0}
+.rd-billing-breakdown span{color:#765366;font-size:13px;font-weight:650}
+.rd-billing-breakdown b{color:#7c1b45;font:800 19px Georgia,serif;white-space:nowrap}
+.rd-billing-breakdown b.approved{color:#168047}
+.rd-billing-breakdown b.pending{color:#a56b08}
+.rd-billing-note{grid-column:1/-1;margin:0;padding:11px 13px;border:1px solid #f0d59b;border-radius:12px;background:#fff9e9;color:#78551c;font-size:12px;line-height:1.55}
+.rd-stockout-due-breakdown{display:grid;gap:5px;margin-top:10px;padding:11px 12px;border:1px solid #f0d7e2;border-radius:12px;background:#fff8fb}
+.rd-stockout-due-breakdown>div{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#77566a}
+.rd-stockout-due-breakdown b{color:#6e1b40;white-space:nowrap}
+.rd-stockout-due-breakdown .due-line{padding-top:6px;border-top:1px solid #efd5e0;color:#a31b54;font-weight:800}
+.rd-stockout-pending-proof{margin-top:7px;padding:8px 10px;border-radius:9px;background:#fff7e7;border:1px solid #f0d99f;color:#795616;font-size:11px;line-height:1.5}
+@media(max-width:700px){.rd-billing-summary{grid-template-columns:1fr;padding:13px;gap:10px}.rd-billing-main{padding:15px}.rd-billing-breakdown>div{padding:10px 4px}.rd-billing-breakdown span{font-size:12px}.rd-billing-breakdown b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -3488,6 +3511,15 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
      <div class="card stat"><span class="rd-icon">♡</span><small>Total paid</small><strong id="rdPaid">₱0</strong><p>Payments recorded</p></div>
      <div class="card stat"><span class="rd-icon">!</span><small>Remaining balance</small><strong id="rdDue">₱0</strong><p>Outstanding amount</p></div>
     </div>
+    <section class="rd-billing-summary" aria-label="Your payment statement">
+     <div class="rd-billing-main"><span class="rd-billing-eyebrow">YOUR ACCOUNT STATEMENT</span><h3>How much do I need to pay?</h3><strong id="rdAmountToPay">₱0.00</strong><p>Amount still outstanding for all stocks released to your account.</p></div>
+     <div class="rd-billing-breakdown">
+      <div><span>Total value of stocks received</span><b id="rdStatementTotal">₱0.00</b></div>
+      <div><span>Payments approved by admin</span><b class="approved" id="rdStatementPaid">₱0.00</b></div>
+      <div><span>Payment proofs waiting for review</span><b class="pending" id="rdStatementPending">₱0.00</b></div>
+     </div>
+     <p class="rd-billing-note">Important: A submitted payment receipt is not deducted from your balance until Sexy Dust Admin approves it. Your amount to pay will update after approval.</p>
+    </section>
     <div class="reseller-main-grid">
      <article class="card rd-panel"><div class="rd-panel-head"><div><h3>♡ My Received Stocks</h3><p>Products assigned to your account</p></div><span class="rd-count" id="rdProductCount">0 product types</span></div><div class="tablewrap"><table class="rd-stock-table"><thead><tr><th>PRODUCT</th><th>QTY RECEIVED</th><th>AMOUNT</th><th>PAYMENT</th></tr></thead><tbody id="rdReceivedRows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div><div class="rd-stockout-history-panel"><details class="rd-stockout-history-toggle"><summary><span class="rd-stockout-toggle-label">STOCK OUT HISTORY</span><span class="rd-count" id="rdStockOutCount">0 releases</span></summary><div id="rdStockOutHistory"><div class="empty">Loading stock-out history…</div></div></details></div></article>
      <article class="card rd-panel rd-submitted-proof-panel"><div class="rd-submitted-heading"><h2><span>▤</span> Submitted Payment Proofs</h2><p>Your order totals and every submitted payment receipt</p></div><div id="rdProofCustomerSummary" class="rd-proof-customer-summary"></div><div id="rdRecentPaymentRows" class="rd-payment-cards"><div class="empty">No payment records yet.</div></div></article>
@@ -3827,7 +3859,7 @@ function renderResellerDashboardDetails(){
  mine.forEach(m=>{const name=m.inv_products?.name||'Product',key=m.product_id||name;if(!grouped[key])grouped[key]={name,qty:0,total:0,paid:0,movements:[]};const g=grouped[key];g.qty+=Math.abs(Number(m.quantity)||0);g.total+=Number(m.payment_total)||0;g.paid+=Number(m.amount_paid)||0;g.movements.push(m)});
  const entries=Object.entries(grouped);$('rdProductCount').textContent=entries.length+' product types';
  $('rdReceivedRows').innerHTML=entries.length?entries.sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([key,x])=>{const d=Math.max(0,x.total-x.paid),st=d<=0?'paid':x.paid>0?'partial':'unpaid';return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+x.qty+' pcs</td><td>'+peso(x.total)+'</td><td><span class="rd-status '+st+'">'+(st==='paid'?'Paid':st==='partial'?'Partial':'Unpaid')+'</span></td></tr>'}).join(''):'<tr><td colspan="4" class="empty">No stock has been assigned to your account yet.</td></tr>';
- const stockOutRows=mine.map(m=>{const d=new Date(m.created_at||m.movement_date),dateLabel=Number.isNaN(d.getTime())?esc(fmtDate(m.movement_date||m.created_at)):esc(d.toLocaleString('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Manila'})),total=Math.max(0,Number(m.payment_total)||0),paid=Math.max(0,Number(m.amount_paid)||0),due=Math.max(0,total-paid),status=total>0&&due<=0?'paid':paid>0?'partial':'unpaid',statusLabel=status==='paid'?'✓ PAID':status==='partial'?'◐ PARTIAL':'○ UNPAID',note=String(m.reason||m.notes||'').trim();const adminOut=isAdminStockOut(m);return '<article class="rd-stockout-history-item '+(adminOut?'admin-stock-out':'')+'">'+(adminOut?'<span class="admin-stock-out-flag">ADMIN STOCK OUT</span>':'')+'<div class="rd-stockout-history-top"><strong>'+esc(m.inv_products?.name||'Product')+'</strong><span>'+Math.abs(Number(m.quantity)||0)+' '+esc(m.inv_products?.unit||'pcs')+'</span></div><div class="rd-stockout-history-meta"><span class="rd-stockout-history-date">▢ '+dateLabel+'</span><span class="rd-stockout-payment-status '+status+'">'+statusLabel+'</span></div><div class="rd-stockout-payment-amount">Paid '+peso(paid)+' <span>·</span> Total '+peso(total)+(due>0?' <span>·</span> Balance '+peso(due):'')+'</div>'+(due>0?'<div class="rd-stockout-pay-action"><button type="button" class="btn primary rd-pay-now-btn" data-pay-now="'+esc(m.id)+'">PAY NOW</button><small>Pay full balance or enter a partial amount</small></div>':'')+(note?'<div class="history-note"><span class="history-note-label">NOTES / REASON</span><p>'+esc(note)+'</p></div>':'')+'</article>'});
+ const stockOutRows=mine.map(m=>{const d=new Date(m.created_at||m.movement_date),dateLabel=Number.isNaN(d.getTime())?esc(fmtDate(m.movement_date||m.created_at)):esc(d.toLocaleString('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Manila'})),total=Math.max(0,Number(m.payment_total)||0),paid=Math.max(0,Number(m.amount_paid)||0),due=Math.max(0,total-paid),pendingForRelease=paymentSubmissions.filter(x=>x.movement_id===m.id&&x.status==='pending').reduce((sum,x)=>sum+Math.max(0,Number(x.amount)||0),0),status=total>0&&due<=0?'paid':paid>0?'partial':'unpaid',statusLabel=status==='paid'?'✓ FULLY PAID':status==='partial'?'◐ PARTIALLY PAID':'○ UNPAID',note=String(m.reason||m.notes||'').trim();const adminOut=isAdminStockOut(m);return '<article class="rd-stockout-history-item '+(adminOut?'admin-stock-out':'')+'">'+(adminOut?'<span class="admin-stock-out-flag">ADMIN STOCK OUT</span>':'')+'<div class="rd-stockout-history-top"><strong>'+esc(m.inv_products?.name||'Product')+'</strong><span>'+Math.abs(Number(m.quantity)||0)+' '+esc(m.inv_products?.unit||'pcs')+'</span></div><div class="rd-stockout-history-meta"><span class="rd-stockout-history-date">▢ '+dateLabel+'</span><span class="rd-stockout-payment-status '+status+'">'+statusLabel+'</span></div><div class="rd-stockout-due-breakdown"><div><span>Order total</span><b>'+peso(total)+'</b></div><div><span>Payments approved</span><b>'+peso(paid)+'</b></div><div class="due-line"><span>AMOUNT STILL TO PAY</span><b>'+peso(due)+'</b></div></div>'+(pendingForRelease>0?'<div class="rd-stockout-pending-proof">◷ '+peso(pendingForRelease)+' payment proof submitted — waiting for Admin approval. This amount is not deducted yet.</div>':'')+(due>0?'<div class="rd-stockout-pay-action"><button type="button" class="btn primary rd-pay-now-btn" data-pay-now="'+esc(m.id)+'">PAY THIS BALANCE</button><small>Pay the full remaining amount or submit a partial payment.</small></div>':'')+(note?'<div class="history-note"><span class="history-note-label">NOTES / REASON</span><p>'+esc(note)+'</p></div>':'')+'</article>'});
  $('rdStockOutCount').textContent=mine.length+' release'+(mine.length===1?'':'s');
  $('rdStockOutHistory').innerHTML=stockOutRows.length?stockOutRows.join(''):'<div class="rd-proof-no-history">No stock-out records yet.</div>';
  $('rdStockOutHistory').querySelectorAll('[data-pay-now]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -3838,13 +3870,16 @@ function renderResellerDashboardDetails(){
   select.value=movementId;select.dispatchEvent(new Event('change',{bubbles:true}));
   const m=movements.find(x=>x.id===movementId),due=m?Math.max(0,Number(m.payment_total||0)-Number(m.amount_paid||0)):0;
   if(amount){amount.value=due.toFixed(2);amount.focus();amount.select()}
-  if(dueLabel)dueLabel.textContent='Full remaining balance: '+peso(due)+'. You may lower the amount to make a partial payment.';
+  if(dueLabel)dueLabel.textContent='Amount still to pay: '+peso(due)+'. You can pay the full amount or enter a smaller partial payment.';
   const panel=$('dashboardPayments').closest('.rd-proof-panel')||$('dashboardPayments');
   panel.scrollIntoView({behavior:'smooth',block:'center'});
   panel.classList.add('rd-payment-target-highlight');setTimeout(()=>panel.classList.remove('rd-payment-target-highlight'),1800);
  }));
 
  const total=mine.reduce((a,m)=>a+Number(m.payment_total||0),0),paid=mine.reduce((a,m)=>a+Number(m.amount_paid||0),0),due=Math.max(0,total-paid),pct=total?Math.min(100,paid/total*100):0;
+ const pendingProofTotal=paymentSubmissions.filter(x=>x.status==='pending'&&mine.some(m=>m.id===x.movement_id)).reduce((sum,x)=>sum+Math.max(0,Number(x.amount)||0),0);
+ const putStatement=(id,value)=>{const el=$(id);if(el)el.textContent=peso(value)};
+ putStatement('rdAmountToPay',due);putStatement('rdStatementTotal',total);putStatement('rdStatementPaid',paid);putStatement('rdStatementPending',pendingProofTotal);
 
  const subs=paymentSubmissions.filter(x=>mine.some(m=>m.id===x.movement_id)&&x.status!=='rejected').sort((a,b)=>new Date(a.submitted_at)-new Date(b.submitted_at));
  const name=currentMember?.username||'Reseller';
