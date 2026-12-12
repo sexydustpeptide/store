@@ -111,7 +111,43 @@ async function loadHistory(){const {data,error}=await db.from('inv_order_summari
 }
 $('refreshHistory').onclick=loadHistory;
 $('printPdf').onclick=()=>window.print();
-$('downloadPng').onclick=async()=>{if(!window.html2canvas){alert('Image export is unavailable. Use Print / PDF instead.');return}const win=window.open('about:blank','_blank');try{say('Preparing your poster image…');const canvas=await html2canvas($('poster'),{scale:2,backgroundColor:'#fffafd',useCORS:true,logging:false});const data=canvas.toDataURL('image/png');if(win&&!win.closed){win.document.open();win.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sexy Dust Order Summary</title><style>body{margin:0;background:#f8e8ef;font-family:Arial;text-align:center}img{display:block;width:100%;height:auto}p{padding:12px;color:#762343}</style></head><body><p>Press and hold the image, then choose Save to Photos or Share.</p><img src="'+data+'" alt="Sexy Dust Order Summary"></body></html>');win.document.close();say('Poster opened in a new tab. On iPhone, press and hold the image and choose Save to Photos.')}else{const a=document.createElement('a');a.href=data;a.download='sexy-dust-order-summary.png';document.body.appendChild(a);a.click();a.remove();say('Poster image generated. If it opens instead of downloading, press and hold to save it.')}}catch(e){if(win&&!win.closed)win.close();console.error(e);say('Could not generate image. Try Print / PDF instead.',true);alert('Could not generate the poster image. Please try Print / PDF.')}};
+$('downloadPng').onclick=async()=>{if(!window.html2canvas){alert('Image export is unavailable. Use Print / PDF instead.');return}const win=window.open('about:blank','_blank');try{say('Preparing your poster image…');const canvas=await html2canvas($('poster'),{scale:2,backgroundColor:'#fffafd',useCORS:true,logging:false});const data=canvas.toDataURL('image/png');if(win&&!win.closed){win.document.open();win.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sexy Dust Order Summary</title><style>body{margin:0;background:#f8e8ef;font-family:Arial;text-align:center}img{display:block;width:100%;height:auto}p{padding:12px;color:#762343}
+/* Order Summary Maker — balanced workspace and properly contained invoice preview */
+html,body{max-width:100%;overflow-x:hidden}
+#app.wrap{width:100%;max-width:1500px;margin:0 auto;padding:20px clamp(12px,2vw,28px)}
+#app .grid{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:18px!important;align-items:start!important;width:100%!important;min-width:0!important}
+#app .grid>.panel{width:100%!important;min-width:0!important;max-width:none!important}
+#app .preview-panel{overflow:hidden!important}
+#app .preview-wrap{width:100%!important;min-width:0!important;padding:12px!important;overflow:hidden!important}
+#app .invoice-preview{width:100%!important;min-width:0!important;padding:10px!important;overflow:hidden!important}
+#app .invoice-poster{width:100%!important;max-width:560px!important;min-width:0!important;margin:0 auto!important;padding:22px 20px 18px!important;overflow:hidden!important}
+#app .invoice-head{width:100%!important;min-width:0!important;overflow:hidden!important;padding:0 0 12px!important;margin:0 0 10px!important}
+#app .invoice-logo{display:block!important;width:min(250px,72%)!important;max-width:100%!important;height:auto!important;max-height:125px!important;object-fit:contain!important;object-position:center!important;margin:0 auto 8px!important}
+#app .invoice-poster .poster-title{max-width:100%!important;font-size:19px!important;padding:7px 20px!important;white-space:normal!important;text-align:center!important}
+#app .invoice-meta{width:100%!important;justify-content:space-between!important;gap:8px!important;padding:8px 12px!important;font-size:10px!important;overflow-wrap:anywhere!important}
+#app .customer-row{justify-content:flex-start!important}
+#app .prepared-label{font-size:10px!important}
+#app .prepared-label strong{font-size:23px!important}
+#app .invoice-table{width:100%!important;table-layout:fixed!important}
+#app .invoice-table th,#app .invoice-table td{overflow-wrap:anywhere!important;padding:9px 6px!important;font-size:11px!important}
+#app .invoice-table th:first-child{width:42%}
+#app .invoice-table th:nth-child(2){width:12%}
+#app .invoice-table th:nth-child(3){width:21%}
+#app .invoice-table th:nth-child(4){width:25%}
+#app .invoice-product{min-width:0!important;gap:6px!important}
+#app .invoice-product>span:last-child{min-width:0!important;overflow-wrap:anywhere!important}
+#app .invoice-vial{display:none!important}
+#app .invoice-totals{font-size:13px!important;margin:10px 4px 0!important}
+#app .invoice-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;gap:8px!important}
+#app .invoice-items{white-space:normal!important;text-align:center!important;font-size:10px!important}
+#app .invoice-total strong{font-size:26px!important;overflow-wrap:anywhere!important}
+#app .invoice-poster .poster-foot{font-size:20px!important;margin-top:12px!important}
+#app .builder .tablewrap{max-width:100%!important}
+#app .builder table{min-width:480px!important}
+@media(max-width:1050px){#app .grid{grid-template-columns:minmax(0,1fr)!important}#app .invoice-poster{max-width:620px!important}}
+@media(max-width:560px){#app.wrap{padding:10px!important}#app .panel{padding:13px!important}#app .preview-wrap{padding:5px!important}#app .invoice-preview{padding:5px!important}#app .invoice-poster{padding:18px 10px 14px!important}#app .invoice-logo{width:min(210px,78%)!important;max-height:105px!important}#app .invoice-poster .poster-title{font-size:16px!important;padding:6px 14px!important}#app .invoice-meta{font-size:9px!important;padding:7px 8px!important}#app .meta-divider{display:none!important}#app .invoice-table th,#app .invoice-table td{font-size:9px!important;padding:7px 3px!important}#app .invoice-bottom{gap:5px!important}#app .invoice-total strong{font-size:21px!important}#app .invoice-items{font-size:9px!important;padding:8px 4px!important}}
+@media print{#app .grid{display:block!important}#app .preview-panel{display:block!important}#app .invoice-poster{max-width:none!important;width:100%!important}#app .invoice-logo{width:250px!important;max-height:125px!important}}
+</style></head><body><p>Press and hold the image, then choose Save to Photos or Share.</p><img src="'+data+'" alt="Sexy Dust Order Summary"></body></html>');win.document.close();say('Poster opened in a new tab. On iPhone, press and hold the image and choose Save to Photos.')}else{const a=document.createElement('a');a.href=data;a.download='sexy-dust-order-summary.png';document.body.appendChild(a);a.click();a.remove();say('Poster image generated. If it opens instead of downloading, press and hold to save it.')}}catch(e){if(win&&!win.closed)win.close();console.error(e);say('Could not generate image. Try Print / PDF instead.',true);alert('Could not generate the poster image. Please try Print / PDF.')}};
 $('summaryDate').value=new Date().toISOString().slice(0,10);invoiceNo=makeInvoiceNo();render();
 db.auth.getSession().then(({data})=>{if(data.session)checkAccess();else showLogin()});
 })();
