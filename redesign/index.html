@@ -3651,6 +3651,18 @@ body{background:linear-gradient(135deg,#fff9fa,#fce9ef);color:var(--ink);font-fa
 #appView #resellerDashboard .sd-release-card .rd-pay-now-btn{background:#852c50!important;border-radius:7px!important;padding:9px 14px!important;font-size:10px!important}
 #appView #resellerDashboard .sd-release-card:before,#appView #resellerDashboard .sd-release-card:after{content:none!important;display:none!important}
 @media(max-width:760px){#appView #resellerDashboard .sd-release-content{grid-template-columns:minmax(0,1fr)!important}#appView #resellerDashboard .sd-release-card .sd-release-head{align-items:flex-start!important;flex-direction:column!important}}
+
+/* Strong visual separation between individual stock releases */
+#appView #resellerDashboard .sd-release-collection #rdStockOutHistory{gap:22px!important}
+#appView #resellerDashboard .sd-release-collection .sd-release-card{position:relative!important;margin:0!important;padding:0 18px 16px!important;border:1px solid #e5d4dd!important;border-top:4px solid #8a3154!important;border-radius:12px!important;background:#fff!important;overflow:hidden!important;box-shadow:0 3px 12px rgba(84,38,58,.045)!important}
+#appView #resellerDashboard .sd-release-card .sd-release-head{margin:0 -18px 15px!important;padding:12px 18px!important;background:#fbf1f5!important;border-bottom:1px solid #eadce3!important}
+#appView #resellerDashboard .sd-release-card .sd-release-number{display:inline-flex!important;align-items:center!important;background:#853552!important;color:#fff!important;padding:7px 12px!important;border-radius:6px!important;font-size:11px!important;font-weight:800!important;letter-spacing:.45px!important}
+#appView #resellerDashboard .sd-release-card .rd-stockout-history-date{font-size:11px!important;color:#74636c!important}
+#appView #resellerDashboard .sd-release-content{padding:0!important}
+#appView #resellerDashboard .sd-release-card .sd-release-left,#appView #resellerDashboard .sd-release-card .sd-release-right{min-width:0!important}
+#appView #resellerDashboard .sd-release-card .sd-release-items,#appView #resellerDashboard .sd-release-card .sd-release-note,#appView #resellerDashboard .sd-release-card .rd-stockout-due-breakdown,#appView #resellerDashboard .sd-release-card .sd-release-payment-history{border-radius:9px!important}
+#appView #resellerDashboard .sd-release-card .rd-stockout-pay-action{margin-top:14px!important;padding-top:12px!important;border-top:1px dashed #dfcbd5!important}
+#appView #resellerDashboard .sd-release-card+.sd-release-card{margin-top:0!important}
 </style>
 </head>
 <body>
